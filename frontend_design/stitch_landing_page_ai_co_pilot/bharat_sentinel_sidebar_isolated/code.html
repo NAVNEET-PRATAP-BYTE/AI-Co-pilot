@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bharat Sentinel AI - Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#525f71",
+              "on-tertiary-container": "#324050",
+              "error": "#ba1a1a",
+              "on-primary-container": "#623200",
+              "on-tertiary": "#ffffff",
+              "surface-container-high": "#e6e8ed",
+              "on-surface-variant": "#564334",
+              "on-secondary-fixed": "#00164e",
+              "surface-container": "#eceef3",
+              "surface-bright": "#f7f9fe",
+              "on-secondary-container": "#1d3989",
+              "tertiary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#2f1500",
+              "inverse-on-surface": "#eff1f6",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#2d3135",
+              "secondary": "#4059aa",
+              "on-tertiary-fixed-variant": "#3a4859",
+              "secondary-fixed-dim": "#b6c4ff",
+              "primary-fixed": "#ffdcc3",
+              "secondary-fixed": "#dce1ff",
+              "tertiary-fixed-dim": "#bac8dc",
+              "surface-container-low": "#f1f4f9",
+              "surface-container-highest": "#e0e2e7",
+              "outline": "#897362",
+              "on-error-container": "#93000a",
+              "surface-tint": "#904d00",
+              "error-container": "#ffdad6",
+              "surface-dim": "#d8dadf",
+              "on-secondary": "#ffffff",
+              "primary": "#904d00",
+              "on-primary-fixed-variant": "#6e3900",
+              "primary-container": "#ff8c00",
+              "on-background": "#181c20",
+              "primary-fixed-dim": "#ffb77d",
+              "surface-variant": "#e0e2e7",
+              "inverse-primary": "#ffb77d",
+              "on-tertiary-fixed": "#0f1c2c",
+              "outline-variant": "#ddc1ae",
+              "on-primary": "#ffffff",
+              "on-surface": "#181c20",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#264191",
+              "tertiary-container": "#9dabbf",
+              "surface": "#f7f9fe",
+              "secondary-container": "#8fa7fe",
+              "background": "#f7f9fe"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: all 0.3s ease;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #0D1B2A 0%, #152B42 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body overflow-hidden">
+<!-- Main Shell Container -->
+<div class="flex h-screen w-screen">
+<!-- SIDEBAR NAVIGATION COMPONENT -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-8 justify-between bg-[#0D1B2A] dark:bg-[#0D1B2A] h-screen w-72 rounded-r-[1.5rem] border-r-0 shadow-[32px_0_32px_-8px_rgba(0,0,0,0.04)] sidebar-gradient z-50">
+<!-- Header Section -->
+<div class="px-6 mb-10">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center shadow-lg shadow-[#FF8C00]/20">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#FF8C00] font-bold text-xl tracking-widest uppercase leading-tight">Bharat Sentinel AI</h1>
+<span class="text-slate-400 text-[10px] uppercase tracking-[0.2em] font-bold">Sovereign Intelligence</span>
+</div>
+</div>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav class="flex-grow flex flex-col gap-1 px-2">
+<!-- Dashboard (Active State) -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#FF8C00] border-l-4 border-[#FF8C00] bg-white/5 font-['Inter'] font-semibold tracking-tight text-sm scale-[0.98] active:duration-100 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-xl active-icon" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- News Intelligence -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="newspaper">newspaper</span>
+<span>News Intelligence</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+<!-- AI Governance Chatbot -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="smart_toy">smart_toy</span>
+<span>AI Governance Chatbot</span>
+</a>
+<!-- Speech Studio -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="mic">mic</span>
+<span>Speech Studio</span>
+</a>
+<!-- Documents Hub -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span>Documents Hub</span>
+</a>
+<!-- Map -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="map">map</span>
+<span>Map</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-8 flex flex-col gap-1 px-2">
+<!-- Settings -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<!-- Admin Portal -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-['Inter'] font-semibold tracking-tight text-sm hover:bg-white/10 hover:text-white transition-all duration-300 scale-[0.98] active:duration-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_circle">account_circle</span>
+<span>Admin Portal</span>
+</a>
+<!-- User Profile Section -->
+<div class="mt-6 mx-4 p-4 rounded-xl bg-white/5 flex items-center gap-3">
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-[#FF8C00]/20" data-alt="professional portrait of a high-ranking government official in a formal suit with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9Qbgkfoo1mTLX6uVmympswg7SoQQQgO9RefwG2gIiUHCwW8OOnfQ1hPAnJaZu8BuFR0xY67ejFoan93E09J5zl49YByu5590uAkT9E3ZFG8-BqPgkg-JXvy8nqXdfvRvIqhGFb1u6HGP6K19vDsan5FfcmpafixPjDgjWqNUMc2E1Qa4zvyjRPOQsyH7RClNYPcOSmUsd0tIQX0_G7AHZs5FHw03VPsQz5DYpZdvPRDo9-TwtJPax2aYXUn4jAw2hKVMfz0V8bBk"/>
+<div class="flex flex-col overflow-hidden">
+<span class="text-white text-xs font-bold truncate">Cabinet Admin</span>
+<span class="text-slate-500 text-[10px] truncate">Security Lvl 9</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Placeholder for right side (Main Workspace) - Empty as per request -->
+<main class="flex-grow bg-surface ml-72 flex flex-col items-center justify-center p-12 text-center opacity-10">
+<!-- This area is suppressed to focus exclusively on the Sidebar as requested -->
+<div class="max-w-2xl">
+<span class="material-symbols-outlined text-[120px] text-surface-container-highest mb-8" data-icon="lan">lan</span>
+<h2 class="text-4xl font-extrabold text-on-surface mb-4 opacity-20">Sovereign Analysis Canvas</h2>
+<p class="text-lg text-on-surface-variant opacity-20">The intelligence workspace is hidden in this view.</p>
+</div>
+</main>
+</div>
+</body></html>

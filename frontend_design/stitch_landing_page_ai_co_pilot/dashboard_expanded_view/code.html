@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Co-Pilot | Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#2f1500",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#623200",
+              "tertiary-fixed": "#d6e4f9",
+              "tertiary-container": "#9dabbf",
+              "on-secondary-fixed": "#00164e",
+              "secondary-container": "#8fa7fe",
+              "surface-container-low": "#f1f4f9",
+              "surface-container": "#eceef3",
+              "outline-variant": "#ddc1ae",
+              "primary-container": "#ff8c00",
+              "inverse-primary": "#ffb77d",
+              "inverse-on-surface": "#eff1f6",
+              "background": "#f7f9fe",
+              "surface-container-high": "#e6e8ed",
+              "surface-container-highest": "#e0e2e7",
+              "surface": "#f7f9fe",
+              "on-error": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#ffdcc3",
+              "on-secondary-fixed-variant": "#264191",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#dce1ff",
+              "surface-dim": "#d8dadf",
+              "on-surface-variant": "#564334",
+              "secondary": "#4059aa",
+              "tertiary-fixed-dim": "#bac8dc",
+              "surface-tint": "#904d00",
+              "secondary-fixed-dim": "#b6c4ff",
+              "primary": "#904d00",
+              "surface-variant": "#e0e2e7",
+              "tertiary": "#525f71",
+              "primary-fixed-dim": "#ffb77d",
+              "outline": "#897362",
+              "on-tertiary-fixed": "#0f1c2c",
+              "on-secondary-container": "#1d3989",
+              "on-primary-fixed-variant": "#6e3900",
+              "on-tertiary-container": "#324050",
+              "on-primary": "#ffffff",
+              "on-background": "#181c20",
+              "surface-bright": "#f7f9fe",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#181c20",
+              "inverse-surface": "#2d3135",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#3a4859",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-effect { backdrop-filter: blur(12px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
+<!-- Sidebar Toggle Button -->
+<button aria-label="Open Sidebar" class="fixed left-0 top-1/2 -translate-y-1/2 z-[60] bg-white shadow-lg border border-slate-200 rounded-r-xl p-1.5 flex items-center justify-center hover:bg-slate-50 transition-all group">
+<span class="material-symbols-outlined text-[#1E3A8A] text-2xl group-hover:scale-110 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Main Workspace -->
+<main class="min-h-screen flex flex-col">
+<!-- TopAppBar (Floating Control) -->
+<header class="fixed top-0 right-0 w-full h-20 bg-white/80 dark:bg-[#f7f9fe]/10 backdrop-blur-xl z-40 flex items-center justify-between px-12 transition-all">
+<div class="flex items-center gap-8">
+<h2 class="text-2xl font-black text-[#0D1B2A] tracking-tight">Dashboard</h2>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 group-focus-within:text-[#FF8C00]" data-icon="search">search</span>
+<input class="w-[360px] pl-12 pr-4 py-2.5 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-[#FF8C00]/20 transition-all placeholder:text-slate-400" placeholder="Search insights, documents, or names..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative w-10 h-10 flex items-center justify-center text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-4 h-4 bg-error text-white text-[9px] font-bold flex items-center justify-center rounded-full border-2 border-white">3</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<img alt="Profile" class="w-9 h-9 rounded-lg object-cover" data-alt="close-up profile photo of a male administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjYmb8iYDSuOzqccBzPHVg3QBp59fbcikGMbKPG1vabn_DKbWMrR-y8pbetQd9AjUu4Nvu1Xq9IzcJ_8i39f40wr8e13K4P3nlKhsM0J8eL-Cv1xPX-73rpIG5ajW2zipyn9AVjJtXyUHyYPytxBcQV47E9zzpBlb8c_ZTlibqV-JihIDatnF1RKtGruVqG0CjGbIxZPKBgFFF3qAJ_LQ6gqQv3qArMlbzDJI6rda9uMFps5jox0elE6aM_ujwRL8fe6SQpgU-B4M"/>
+<span class="material-symbols-outlined text-slate-400" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="mt-20 p-12 bg-[#F4F6FB] flex-1 space-y-10">
+<!-- Row 1: AI Greeting Banner -->
+<section class="bg-white rounded-2xl p-8 shadow-sm flex items-center justify-between border-l-8 border-[#FF8C00]">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-2xl bg-[#FF8C00]/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FF8C00] text-3xl" data-icon="smart_toy" data-weight="fill">smart_toy</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface">Good morning, Navneet.</h3>
+<p class="text-slate-500 font-medium">You have <span class="text-error font-bold">3 critical alerts</span>, 24 pending complaints, and a constituency visit scheduled for tomorrow.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="warning">warning</span>
+                        View Alerts
+                    </button>
+<button class="bg-secondary text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-secondary/90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="summarize">summarize</span>
+                        Daily Brief
+                    </button>
+</div>
+</section>
+<!-- Row 2: Stats Grid -->
+<section class="grid grid-cols-4 gap-6">
+<!-- Stat 1 -->
+<div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-red-50 rounded-xl">
+<span class="material-symbols-outlined text-error" data-icon="feedback">feedback</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Pending Complaints</span>
+<div class="flex items-center justify-end gap-1 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold font-mono">3 NEW TODAY</span>
+</div>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-black font-mono text-on-surface">24</span>
+<div class="h-10 w-24 bg-red-50/50 rounded flex items-end px-1 py-1">
+<!-- Simulated Sparkline -->
+<div class="w-full h-full flex items-end gap-1">
+<div class="w-full bg-red-200 h-2/5 rounded-t"></div>
+<div class="w-full bg-red-300 h-3/5 rounded-t"></div>
+<div class="w-full bg-red-200 h-2/5 rounded-t"></div>
+<div class="w-full bg-red-400 h-4/5 rounded-t"></div>
+<div class="w-full bg-error h-full rounded-t"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-red-50 rounded-xl">
+<span class="material-symbols-outlined text-error" data-icon="emergency">emergency</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Critical Issues</span>
+<div class="flex items-center justify-end gap-1 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold font-mono">1 FROM YESTERDAY</span>
+</div>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-black font-mono text-on-surface">03</span>
+<div class="h-10 w-24 bg-red-50/50 rounded flex items-end px-1 py-1">
+<div class="w-full h-full flex items-end gap-1">
+<div class="w-full bg-red-200 h-1/5 rounded-t"></div>
+<div class="w-full bg-red-200 h-1/5 rounded-t"></div>
+<div class="w-full bg-red-400 h-3/5 rounded-t"></div>
+<div class="w-full bg-error h-full rounded-t"></div>
+<div class="w-full bg-red-500 h-4/5 rounded-t"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-blue-50 rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Meetings Today</span>
+<div class="text-secondary text-xs font-bold font-mono uppercase">NEXT: 2:00 PM</div>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-black font-mono text-on-surface">05</span>
+<div class="h-10 w-24 bg-blue-50/50 rounded flex items-end px-1 py-1">
+<div class="w-full h-full flex items-end gap-1">
+<div class="w-full bg-blue-200 h-2/5 rounded-t"></div>
+<div class="w-full bg-secondary h-4/5 rounded-t"></div>
+<div class="w-full bg-blue-300 h-3/5 rounded-t"></div>
+<div class="w-full bg-blue-400 h-full rounded-t"></div>
+<div class="w-full bg-blue-200 h-2/5 rounded-t"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-amber-50 rounded-xl">
+<span class="material-symbols-outlined text-amber-600" data-icon="file_copy">file_copy</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Docs to Review</span>
+<div class="text-amber-600 text-xs font-bold font-mono uppercase">3 UPLOADED TODAY</div>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-black font-mono text-on-surface">12</span>
+<div class="h-10 w-24 bg-amber-50/50 rounded flex items-end px-1 py-1">
+<div class="w-full h-full flex items-end gap-1">
+<div class="w-full bg-amber-200 h-3/5 rounded-t"></div>
+<div class="w-full bg-amber-400 h-full rounded-t"></div>
+<div class="w-full bg-amber-100 h-1/5 rounded-t"></div>
+<div class="w-full bg-amber-300 h-4/5 rounded-t"></div>
+<div class="w-full bg-amber-500 h-3/5 rounded-t"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 3: Main Content (Kanban + Side Panels) -->
+<section class="grid grid-cols-12 gap-8 items-start">
+<!-- Left: News Priority Kanban -->
+<div class="col-span-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h4 class="text-lg font-extrabold text-[#0D1B2A] flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF8C00]" data-icon="newspaper">newspaper</span>
+                            News Priority Kanban
+                        </h4>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-slate-200 rounded-lg transition-colors"><span class="material-symbols-outlined text-slate-500" data-icon="filter_list">filter_list</span></button>
+<button class="p-1.5 hover:bg-slate-200 rounded-lg transition-colors"><span class="material-symbols-outlined text-slate-500" data-icon="refresh">refresh</span></button>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 overflow-x-auto pb-4 no-scrollbar">
+<!-- Critical Column -->
+<div class="flex flex-col gap-4 min-w-[180px]">
+<div class="flex items-center justify-between bg-white px-4 py-2 rounded-xl shadow-sm border-t-2 border-error">
+<span class="text-[10px] font-black tracking-widest text-error">CRITICAL</span>
+<span class="bg-error/10 text-error px-2 py-0.5 rounded-full text-[10px] font-bold">2</span>
+</div>
+<!-- Kanban Card -->
+<div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-all group border border-transparent hover:border-error/10">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[9px] font-bold bg-error text-white px-2 py-0.5 rounded">BREAKING</span>
+<span class="text-error material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<h5 class="text-xs font-bold leading-tight mb-2">Massive flooding reported in Gomti Sector 4 after cloudburst.</h5>
+<div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-400 mb-3">
+<span class="font-bold text-slate-600">ANI News</span>
+<span>•</span>
+<span class="font-mono">12m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Negative</span>
+</div>
+<button class="text-[10px] font-bold text-secondary hover:underline">Summarize</button>
+</div>
+</div>
+</div>
+<!-- High Column -->
+<div class="flex flex-col gap-4 min-w-[180px]">
+<div class="flex items-center justify-between bg-white px-4 py-2 rounded-xl shadow-sm border-t-2 border-amber-500">
+<span class="text-[10px] font-black tracking-widest text-amber-600">HIGH</span>
+<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[10px] font-bold">4</span>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-amber-200">
+<h5 class="text-xs font-bold leading-tight mb-2">Metro extension phase 3 faces bureaucratic delay in land clearance.</h5>
+<div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-400 mb-3">
+<span class="font-bold text-slate-600">ET Times</span>
+<span>•</span>
+<span class="font-mono">45m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-amber-400"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Neutral</span>
+</div>
+<button class="text-[10px] font-bold text-secondary hover:underline">Summarize</button>
+</div>
+</div>
+</div>
+<!-- Medium Column -->
+<div class="flex flex-col gap-4 min-w-[180px]">
+<div class="flex items-center justify-between bg-white px-4 py-2 rounded-xl shadow-sm border-t-2 border-blue-500">
+<span class="text-[10px] font-black tracking-widest text-blue-600">MEDIUM</span>
+<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-[10px] font-bold">7</span>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-blue-200">
+<h5 class="text-xs font-bold leading-tight mb-2">New smart lighting project completed ahead of schedule.</h5>
+<div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-400 mb-3">
+<span class="font-bold text-slate-600">City Gazette</span>
+<span>•</span>
+<span class="font-mono">2h ago</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Positive</span>
+</div>
+<button class="text-[10px] font-bold text-secondary hover:underline">Summarize</button>
+</div>
+</div>
+</div>
+<!-- Low Column -->
+<div class="flex flex-col gap-4 min-w-[180px]">
+<div class="flex items-center justify-between bg-white px-4 py-2 rounded-xl shadow-sm border-t-2 border-emerald-500">
+<span class="text-[10px] font-black tracking-widest text-emerald-600">LOW</span>
+<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold">3</span>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-all">
+<h5 class="text-xs font-bold leading-tight mb-2">Upcoming cultural festival plans shared with municipal body.</h5>
+<div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-400 mb-3">
+<span class="font-bold text-slate-600">Local Press</span>
+<span>•</span>
+<span class="font-mono">5h ago</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-slate-200"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Neutral</span>
+</div>
+<button class="text-[10px] font-bold text-secondary hover:underline">Summarize</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Live Alerts & Quick Actions -->
+<div class="col-span-4 flex flex-col gap-8">
+<!-- Live Alerts Panel -->
+<div class="bg-white rounded-2xl shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="absolute inset-0 bg-error rounded-full animate-ping opacity-25"></div>
+<div class="relative w-3 h-3 bg-error rounded-full"></div>
+</div>
+<h4 class="text-sm font-black tracking-tighter uppercase">Live Intelligence</h4>
+</div>
+<span class="text-[10px] font-mono text-slate-400">REAL-TIME</span>
+</div>
+<div class="space-y-4">
+<!-- Alert 1 -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer group">
+<div class="w-1.5 h-auto bg-error rounded-full"></div>
+<div>
+<p class="text-xs font-bold group-hover:text-error transition-colors">Major road collapse near National Highway 24 junction.</p>
+<p class="text-[10px] text-slate-400 font-mono mt-1">10:24 AM • PRIORITY 1</p>
+</div>
+</div>
+<!-- Alert 2 -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer group">
+<div class="w-1.5 h-auto bg-amber-500 rounded-full"></div>
+<div>
+<p class="text-xs font-bold group-hover:text-amber-600 transition-colors">Massive traffic gridlock reported in Central Market area.</p>
+<p class="text-[10px] text-slate-400 font-mono mt-1">11:10 AM • PRIORITY 2</p>
+</div>
+</div>
+<!-- Alert 3 -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer group">
+<div class="w-1.5 h-auto bg-emerald-500 rounded-full"></div>
+<div>
+<p class="text-xs font-bold group-hover:text-emerald-600 transition-colors">PM Awas Yojna disbursement target achieved for Ward 12.</p>
+<p class="text-[10px] text-slate-400 font-mono mt-1">12:05 PM • PRIORITY 3</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Panel -->
+<div class="bg-surface-container rounded-2xl p-6">
+<h4 class="text-xs font-black tracking-widest text-slate-500 uppercase mb-4">Command Center</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-white p-4 rounded-xl shadow-sm hover:bg-[#FF8C00] hover:text-white transition-all group">
+<span class="material-symbols-outlined mb-2 group-hover:text-white text-[#FF8C00]" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<p class="text-[10px] font-bold uppercase tracking-tight">Ask AI</p>
+</button>
+<button class="bg-white p-4 rounded-xl shadow-sm hover:bg-[#FF8C00] hover:text-white transition-all group">
+<span class="material-symbols-outlined mb-2 group-hover:text-white text-[#FF8C00]" data-icon="edit_note">edit_note</span>
+<p class="text-[10px] font-bold uppercase tracking-tight">Draft Speech</p>
+</button>
+<button class="bg-white p-4 rounded-xl shadow-sm hover:bg-[#FF8C00] hover:text-white transition-all group">
+<span class="material-symbols-outlined mb-2 group-hover:text-white text-[#FF8C00]" data-icon="upload_file">upload_file</span>
+<p class="text-[10px] font-bold uppercase tracking-tight">Upload Doc</p>
+</button>
+<button class="bg-white p-4 rounded-xl shadow-sm hover:bg-[#FF8C00] hover:text-white transition-all group">
+<span class="material-symbols-outlined mb-2 group-hover:text-white text-[#FF8C00]" data-icon="explore">explore</span>
+<p class="text-[10px] font-bold uppercase tracking-tight">View Map</p>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 4: Insights Dashboard -->
+<section class="grid grid-cols-3 gap-8">
+<!-- Col 1: Mini Constituency Map -->
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col h-[380px]">
+<div class="p-4 flex items-center justify-between border-b border-surface-container">
+<h4 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="map">map</span>
+                            Heatmap Analysis
+                        </h4>
+<span class="text-[10px] font-bold bg-secondary/10 text-secondary px-2 py-0.5 rounded uppercase">Lucknow East</span>
+</div>
+<div class="flex-1 bg-surface-container relative">
+<img alt="Map" class="w-full h-full object-cover grayscale opacity-50" data-alt="detailed monochromatic city map with vibrant neon orange and red heatmap overlays showing density of public grievances" data-location="Lucknow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpdn5owe8URXryE1K8NVS33cu4Q7_1isV9LvClGsKtZGsPpvFMPoEB1iOVMY2JeUr8k69M3F6tcBJ4LvnlvogZTdflArcu5T3KLBuvOQLxckI_UJ2J7VsyHElv5CqsYymiZalgDxqdSmmCfGFlM2cJYIXE4izTE709M8470EsLwXCs7EV2S88tlPEIMS9PY_y0JKFayxpLE6_wCPSKSenfqN7JFYJV7mEM97t63-GMJQE-iywQJ6VQGOqnYgJqPLO0-DpyKifRqww"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent pointer-events-none"></div>
+<!-- Simulated heatmap dot -->
+<div class="absolute top-1/2 left-1/3 w-12 h-12 bg-error/20 rounded-full animate-pulse border border-error/50"></div>
+<div class="absolute top-1/4 right-1/4 w-8 h-8 bg-amber-500/20 rounded-full animate-pulse delay-100 border border-amber-500/50"></div>
+</div>
+<div class="p-4 bg-white flex gap-2 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-red-50 rounded-full border border-red-100 whitespace-nowrap">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+<span class="text-[9px] font-bold text-error uppercase">Roadblock (3)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-full border border-amber-100 whitespace-nowrap">
+<span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+<span class="text-[9px] font-bold text-amber-600 uppercase">Protest (1)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-blue-50 rounded-full border border-blue-100 whitespace-nowrap">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+<span class="text-[9px] font-bold text-secondary uppercase">Project (5)</span>
+</div>
+</div>
+</div>
+<!-- Col 2: Complaint Category Breakdown -->
+<div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col h-[380px]">
+<h4 class="text-sm font-bold flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-[#FF8C00]" data-icon="bar_chart">bar_chart</span>
+                        Grievance Distribution
+                    </h4>
+<div class="flex-1 space-y-6">
+<!-- Category 1 -->
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2">
+<span class="text-slate-500 uppercase">Road Infrastructure</span>
+<span class="font-mono text-on-surface">35%</span>
+</div>
+<div class="h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[35%] rounded-full"></div>
+</div>
+</div>
+<!-- Category 2 -->
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2">
+<span class="text-slate-500 uppercase">Water &amp; Sanitation</span>
+<span class="font-mono text-on-surface">28%</span>
+</div>
+<div class="h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[28%] rounded-full"></div>
+</div>
+</div>
+<!-- Category 3 -->
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2">
+<span class="text-slate-500 uppercase">Power Supply</span>
+<span class="font-mono text-on-surface">18%</span>
+</div>
+<div class="h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[18%] rounded-full"></div>
+</div>
+</div>
+<!-- Category 4 -->
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2">
+<span class="text-slate-500 uppercase">Health Services</span>
+<span class="font-mono text-on-surface">12%</span>
+</div>
+<div class="h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[12%] rounded-full"></div>
+</div>
+</div>
+</div>
+<button class="mt-4 text-[11px] font-bold text-secondary hover:text-blue-700 transition-colors flex items-center justify-center gap-1 py-2 bg-surface-container-low rounded-xl">
+                        View Detailed Analytics
+                        <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Col 3: Today's Schedule -->
+<div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col h-[380px]">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="schedule">schedule</span>
+                            Agenda: Today
+                        </h4>
+<span class="text-[10px] font-mono font-bold text-slate-400">MAY 24, 2024</span>
+</div>
+<div class="flex-1 relative space-y-6">
+<!-- Vertical line -->
+<div class="absolute left-1.5 top-0 bottom-0 w-[2px] bg-slate-100"></div>
+<!-- Timeline Item 1 -->
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-secondary border-2 border-white group-hover:scale-125 transition-transform z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-on-surface">Infrastructure Review Meeting</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Conference Room A, Secretariat</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-secondary">2:00 PM</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-amber-500 border-2 border-white group-hover:scale-125 transition-transform z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-on-surface">Public Grievance Hearing</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Citizen Interaction Cell</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-secondary">4:30 PM</span>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-slate-400 border-2 border-white group-hover:scale-125 transition-transform z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-on-surface">Phone Call: District Collector</p>
+<p class="text-[10px] text-slate-500 mt-0.5">Regarding NH24 Incident</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-secondary">6:00 PM</span>
+</div>
+</div>
+<!-- Timeline Item 4 (Future) -->
+<div class="relative pl-8 group opacity-40">
+<div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-slate-200 border-2 border-white z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-on-surface">Evening News Briefing</p>
+<p class="text-[10px] text-slate-500 mt-0.5">AI Synthesis Review</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-secondary">8:30 PM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

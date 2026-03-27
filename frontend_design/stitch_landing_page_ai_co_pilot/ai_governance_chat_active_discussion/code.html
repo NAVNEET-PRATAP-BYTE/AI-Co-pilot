@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Governance Chat | Sovereign Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#d8dadf",
+                        "tertiary-fixed": "#d6e4f9",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#9dabbf",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-surface-variant": "#564334",
+                        "on-secondary-fixed": "#00164e",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "secondary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#ffb77d",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#1d3989",
+                        "inverse-primary": "#ffb77d",
+                        "primary": "#904d00",
+                        "on-tertiary-container": "#324050",
+                        "surface-bright": "#f7f9fe",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ed",
+                        "surface-tint": "#904d00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#bac8dc",
+                        "on-surface": "#181c20",
+                        "tertiary": "#525f71",
+                        "secondary": "#4059aa",
+                        "error": "#ba1a1a",
+                        "outline": "#897362",
+                        "on-primary": "#ffffff",
+                        "on-background": "#181c20",
+                        "surface-container-highest": "#e0e2e7",
+                        "inverse-surface": "#2d3135",
+                        "surface": "#f7f9fe",
+                        "outline-variant": "#ddc1ae",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e2e7",
+                        "secondary-container": "#8fa7fe",
+                        "background": "#f7f9fe",
+                        "primary-fixed": "#ffdcc3",
+                        "primary-container": "#ff8c00",
+                        "on-tertiary-fixed": "#0f1c2c",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-container-low": "#f1f4f9",
+                        "surface-container": "#eceef3",
+                        "on-tertiary-fixed-variant": "#3a4859",
+                        "inverse-on-surface": "#eff1f6",
+                        "on-primary-container": "#623200"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .asymmetric-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- LEFT EDGE TOGGLE -->
+<div class="fixed left-0 top-0 h-full w-8 flex items-center justify-center z-50 bg-surface border-r border-surface-container/50">
+<button class="hover:bg-surface-container p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[#1E3A8A] font-bold">chevron_right</span>
+</button>
+</div>
+<!-- TOP NAV BAR -->
+<header class="flex justify-between items-center w-full pl-16 pr-8 h-16 fixed top-0 z-30 bg-[#f7f9fe]/80 backdrop-blur-xl border-b border-surface-container">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black text-[#0D1B2A]">Sovereign Intelligence</span>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<nav class="flex gap-6">
+<a class="text-slate-500 font-medium hover:text-[#904d00] transition-colors" href="#">Directives</a>
+<a class="text-[#904d00] font-bold border-b-2 border-[#904d00]" href="#">Reports</a>
+<a class="text-slate-500 font-medium hover:text-[#904d00] transition-colors" href="#">Archived</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</button>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold tracking-tight">Emergency Alert</button>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwxT7RZ1lJ_nSLj0TyhLbDpp_TO1ABGVh66FGvEMntzw9pMpRxpyy06TNlBtQZqm8lMWtF65sYVWhxFjKavJ2PUKhUPnV3lPQ_t6GGLIatRYDtvUl_1F0Mkl1flwPs6sXUpLl2Lai2x6WIkRSzJwOYZUpeZS2oeuVuXnnogdH7jLcRUnT-qjYteGukTNHyAiPjP4g0Rta6JaogS_qos6tD5bGL3a4cFlvo-ozBnVsfzfs95rOEVe4KBbc6MrN59Tj83mrLQExUAg0"/>
+</div>
+</header>
+<!-- MAIN APP CANVAS -->
+<main class="pl-8 h-screen flex relative">
+<!-- CENTER PANEL: CHAT AREA (Expanded) -->
+<section class="flex-1 bg-white relative flex flex-col h-full border-r border-surface-container">
+<!-- Messages Container -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 pt-24">
+<!-- System Context Header -->
+<div class="max-w-4xl mx-auto flex items-center gap-3 mb-10 pb-4 border-b border-surface-container/50">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Analysis: Infrastructure delays in Ward 12</h2>
+<p class="text-[10px] text-slate-400 font-mono uppercase">Case ID: SI-2024-W12-INFRA</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="max-w-4xl mx-auto flex justify-end">
+<div class="max-w-[75%] p-5 bg-[#FFF3E0] border-l-[3px] border-[#FF8C00] rounded-2xl asymmetric-shadow text-sm text-[#0D1B2A]">
+                        I'm receiving reports of significant delays in the Ward 12 road resurfacing project. What is the current status and why are the contractors falling behind schedule?
+                    </div>
+</div>
+<!-- AI Response -->
+<div class="max-w-4xl mx-auto flex gap-6 group">
+<div class="w-10 h-10 rounded-xl bg-[#0D1B2A] flex items-center justify-center text-white shadow-lg flex-shrink-0">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+</div>
+<div class="space-y-5 flex-1">
+<div class="p-6 bg-white border border-[#E5E9F2] rounded-2xl asymmetric-shadow text-sm leading-relaxed text-[#0D1B2A]">
+<p class="mb-4">I have retrieved the project dossier for <strong class="text-primary">Ward 12 - Urban Connectivity Project (ID: UCP-W12-44)</strong>. The project is currently 42 days behind the baseline schedule.</p>
+<p class="mb-4">My analysis of the real-time procurement and logistics data highlights three primary bottlenecks:</p>
+<ul class="list-disc pl-5 space-y-2 mb-6 text-slate-700">
+<li><strong>Aggregate Supply Shortage:</strong> 15% reduction in raw material inflow due to regional quarry restrictions.</li>
+<li><strong>Utility Realignment:</strong> Discovery of unmapped high-tension underground cabling at Junction 4, requiring emergency clearance.</li>
+<li><strong>Contractor Liquidity:</strong> Payment milestones for Phase 1 are flagged as "Processing" for 22 days, slowing down Phase 2 mobilization.</li>
+</ul>
+<div class="bg-slate-900 rounded-xl p-5 font-mono text-xs leading-6 text-slate-300 border-l-4 border-primary">
+<div class="flex justify-between border-b border-white/10 pb-2 mb-2 text-primary-fixed uppercase tracking-widest text-[10px]">
+<span>Live Metric Stream</span>
+<span>Sync: 0.2ms ago</span>
+</div>
+<div><span class="text-slate-500">PROJ_STATUS:</span> <span class="text-orange-400">"DELAY_CRITICAL"</span></div>
+<div><span class="text-slate-500">SCHED_VARIANCE:</span> <span class="text-red-400">-42_DAYS</span></div>
+<div><span class="text-slate-500">FUNDS_UTILIZED:</span> <span class="text-green-400">62.5%</span></div>
+<div><span class="text-slate-500">LABOR_PRESENCE:</span> <span class="text-yellow-400">LOW (24/50 req)</span></div>
+<div class="mt-2 text-slate-500">// Remediation Recommendation</div>
+<div class="text-blue-400">exec(FAST_TRACK_CLEARANCE, scope="JUNCTION_4")</div>
+</div>
+</div>
+<div class="flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-1.5 px-3 py-1.5 hover:bg-surface-container rounded-lg transition-colors text-[11px] font-bold text-slate-400">
+<span class="material-symbols-outlined text-sm">thumb_up</span> Helpful
+                            </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 hover:bg-surface-container rounded-lg transition-colors text-[11px] font-bold text-slate-400">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy Analysis
+                            </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 hover:bg-surface-container rounded-lg transition-colors text-[11px] font-bold text-slate-400">
+<span class="material-symbols-outlined text-sm">share</span> Export to PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- User Message 2 -->
+<div class="max-w-4xl mx-auto flex justify-end">
+<div class="max-w-[75%] p-5 bg-[#FFF3E0] border-l-[3px] border-[#FF8C00] rounded-2xl asymmetric-shadow text-sm text-[#0D1B2A]">
+                        What is the projected completion date if we bypass Junction 4 and expedite the rest of the ward?
+                    </div>
+</div>
+</div>
+<!-- Bottom Input Section -->
+<div class="bg-white border-t border-[#E5E9F2] p-8 relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white px-5 py-2.5 rounded-full border border-surface-container shadow-md cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+<span class="text-xs font-bold text-primary">AI is analyzing potential scenarios...</span>
+</div>
+<div class="max-w-4xl mx-auto">
+<div class="relative flex items-center h-[64px] bg-white border border-[#E5E9F2] rounded-2xl px-5 asymmetric-shadow">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="flex-1 border-none focus:ring-0 text-sm font-medium text-on-surface placeholder-slate-400" placeholder="Ask about specific ward metrics, budgets, or delay factors..." type="text"/>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-11 h-11 bg-[#0D1B2A] text-white rounded-xl flex items-center justify-center hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<p class="text-center text-[10px] text-slate-400 mt-4 uppercase tracking-widest font-mono">
+                        SOVEREIGN INTELLIGENCE v2.1 // DATA-DRIVEN GOVERNANCE PROTOCOL
+                    </p>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: HISTORY -->
+<aside class="w-[300px] bg-surface-container-low flex flex-col">
+<div class="p-6 border-b border-surface-container flex justify-between items-center">
+<h3 class="text-sm font-bold text-[#0D1B2A]">Intelligence History</h3>
+<span class="text-[10px] font-mono bg-surface-container px-2 py-0.5 rounded text-slate-500">08/50</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<div class="group p-4 bg-white rounded-xl border-l-4 border-primary shadow-sm transition-all cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="flex-1 overflow-hidden">
+<h4 class="text-[13px] font-bold text-on-surface truncate">Ward 12 Infra Delay</h4>
+<p class="text-[11px] text-slate-500 truncate">Current: Analyzing Junction 4 cabling...</p>
+<span class="text-[9px] text-primary font-bold mt-1 inline-block">ACTIVE NOW</span>
+</div>
+</div>
+</div>
+<div class="group p-3 bg-white/50 rounded-xl border border-transparent hover:border-primary-container/30 hover:bg-white transition-all cursor-pointer">
+<div class="flex items-start gap-3">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary w-3.5 h-3.5" type="checkbox"/>
+<div class="flex-1 overflow-hidden">
+<h4 class="text-[13px] font-bold text-on-surface truncate">Rural Dev Analysis</h4>
+<p class="text-[11px] text-slate-500 truncate">Summarize today's news regarding...</p>
+</div>
+</div>
+</div>
+<div class="group p-3 bg-white/50 rounded-xl border border-transparent hover:border-primary-container/30 hover:bg-white transition-all cursor-pointer">
+<div class="flex items-start gap-3">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary w-3.5 h-3.5" type="checkbox"/>
+<div class="flex-1 overflow-hidden">
+<h4 class="text-[13px] font-bold text-on-surface truncate">Speech Draft: Rally</h4>
+<p class="text-[11px] text-slate-500 truncate">I need a draft for tomorrow's rally...</p>
+</div>
+</div>
+</div>
+<div class="group p-3 bg-white/50 rounded-xl border border-transparent hover:border-primary-container/30 hover:bg-white transition-all cursor-pointer">
+<div class="flex items-start gap-3">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary w-3.5 h-3.5" type="checkbox"/>
+<div class="flex-1 overflow-hidden">
+<h4 class="text-[13px] font-bold text-on-surface truncate">GDP Projection Q3</h4>
+<p class="text-[11px] text-slate-500 truncate">What are the primary factors affecting...</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-slate-400 hover:text-error hover:bg-error-container/10 transition-all font-semibold text-xs border border-dashed border-slate-300">
+<span class="material-symbols-outlined text-sm">archive</span>
+                    Archive sessions
+                </button>
+</div>
+</aside>
+</main>
+</body></html>

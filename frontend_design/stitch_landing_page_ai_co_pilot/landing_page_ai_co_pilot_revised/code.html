@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Co-Pilot | Sovereign Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#8fa7fe",
+              "inverse-on-surface": "#eff1f6",
+              "outline": "#897362",
+              "on-primary-fixed": "#2f1500",
+              "surface-container-low": "#f1f4f9",
+              "background": "#f7f9fe",
+              "tertiary-fixed": "#d6e4f9",
+              "tertiary": "#525f71",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#ffb77d",
+              "surface-bright": "#f7f9fe",
+              "inverse-primary": "#ffb77d",
+              "inverse-surface": "#2d3135",
+              "primary": "#904d00",
+              "on-secondary-fixed-variant": "#264191",
+              "on-tertiary-container": "#324050",
+              "surface-tint": "#904d00",
+              "surface-dim": "#d8dadf",
+              "on-primary": "#ffffff",
+              "outline-variant": "#ddc1ae",
+              "secondary-fixed": "#dce1ff",
+              "on-tertiary-fixed-variant": "#3a4859",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#6e3900",
+              "surface-variant": "#e0e2e7",
+              "on-background": "#181c20",
+              "primary-fixed": "#ffdcc3",
+              "primary-container": "#ff8c00",
+              "on-secondary-fixed": "#00164e",
+              "error": "#ba1a1a",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#0f1c2c",
+              "surface-container-high": "#e6e8ed",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#f7f9fe",
+              "on-primary-container": "#623200",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e0e2e7",
+              "on-surface-variant": "#564334",
+              "secondary": "#4059aa",
+              "tertiary-fixed-dim": "#bac8dc",
+              "surface-container": "#eceef3",
+              "on-secondary-container": "#1d3989",
+              "tertiary-container": "#9dabbf",
+              "secondary-fixed-dim": "#b6c4ff",
+              "on-surface": "#181c20"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.noise-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBKoKBegvh_hh4O9ih9pRhMp_HrxPXxkcDxQW707LaAhigz7gG0Zp3XK61am4v-SlGTUZIIaOtQwf8VegaOwwuGYbgvjx07ddszXd-4LETUc0mPV2pduxjSCT6BWZ9EpRKos6jgrWcYy6v0nLfc4YCxYENVI76AlnINbwOIJlFwqJNJ5XlojHYnpGkSb6ATRBL3uaZ3CXz-z3YwhZVuFrKMo8bjM8otceaFZHNyxHr2jDToX-7hYyWv1IZqJwbwT3R9ZyrLf00YYTE);
+    opacity: 0.05
+    }
+.tonal-shift-via-gradient {
+    background: linear-gradient(180deg, rgba(13, 27, 42, 1) 0%, rgba(13, 27, 42, 0.8) 100%)
+    }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-[#0D1B2A] dark:bg-[#0D1B2A] backdrop-blur-md bg-opacity-90 shadow-xl shadow-black/20 flex justify-between items-center px-12 py-4 w-full">
+<div class="text-2xl font-bold text-[#FF8C00] italic font-['Inter'] tracking-tight">AI Co-Pilot</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#FF8C00] font-bold border-b-2 border-[#FF8C00] pb-1 font-['Inter'] font-semibold tracking-tight" href="#hero">Hero</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:bg-white/10 rounded-md transition-all px-3 py-1 font-['Inter'] font-semibold tracking-tight" href="#features">Features</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:bg-white/10 rounded-md transition-all px-3 py-1 font-['Inter'] font-semibold tracking-tight" href="#process">Process</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:bg-white/10 rounded-md transition-all px-3 py-1 font-['Inter'] font-semibold tracking-tight" href="#team">Team</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-slate-300 font-['Inter'] font-semibold tracking-tight hover:text-white px-4 py-2 transition-all">Login</button>
+<button class="bg-[#FF8C00] text-[#2f1500] font-['Inter'] font-semibold tracking-tight px-6 py-2.5 rounded-md hover:opacity-90 active:scale-95 duration-200 transition-all">Get Started</button>
+</div>
+</nav>
+<main>
+<!-- SECTION 1: HERO -->
+<section class="relative min-h-screen bg-[#0D1B2A] flex flex-col justify-center items-center px-6 overflow-hidden pt-20" id="hero">
+<!-- Background Elements -->
+<div class="absolute inset-0 noise-overlay pointer-events-none"></div>
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-[#FF8C00] opacity-20 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-[#1E3A8A] opacity-30 blur-[150px] rounded-full"></div>
+<div class="relative z-10 max-w-5xl w-full text-center space-y-8">
+<!-- Tag Chip -->
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+<span class="text-sm font-semibold text-[#FF8C00] tracking-wide uppercase">🇮🇳 Built for Indian Governance</span>
+</div>
+<!-- Main Headline -->
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                    Empowering Public Leaders <br/>
+<span class="text-[#FF8C00]">with AI-Driven Governance</span>
+</h1>
+<!-- Subheadline -->
+<p class="max-w-3xl mx-auto text-lg md:text-xl text-[#94A3B8] leading-relaxed">
+                    Transform data overload into decisive action. A sovereign intelligence platform designed for the complexities of modern Indian administration.
+                </p>
+<!-- CTA Row -->
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6 pt-4">
+<button class="bg-[#FF8C00] text-[#2f1500] px-8 py-4 rounded-md font-bold text-lg flex items-center gap-2 hover:opacity-90 transition-all active:scale-95">
+                        Get Started Free <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-white/30 text-white px-8 py-4 rounded-md font-bold text-lg flex items-center gap-2 hover:bg-white/5 transition-all active:scale-95">
+                        Watch Demo <span class="material-symbols-outlined">play_circle</span>
+</button>
+</div>
+<!-- Trust Badges -->
+<p class="text-slate-500 text-sm font-medium tracking-wide">
+                    No credit card required • Free for government officials • Secure &amp; encrypted
+                </p>
+<!-- Stats Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12">
+<div class="p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col items-center justify-center space-y-2">
+<span class="text-2xl font-bold text-white">10,000+</span>
+<span class="text-xs text-slate-400 uppercase tracking-widest">Citizens Served</span>
+</div>
+<div class="p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col items-center justify-center space-y-2">
+<span class="text-2xl font-bold text-white">500+</span>
+<span class="text-xs text-slate-400 uppercase tracking-widest">Documents Analyzed</span>
+</div>
+<div class="p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col items-center justify-center space-y-2">
+<span class="text-2xl font-bold text-white">50+</span>
+<span class="text-xs text-slate-400 uppercase tracking-widest">Leaders Onboarded</span>
+</div>
+<div class="p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col items-center justify-center space-y-2">
+<span class="text-2xl font-bold text-white">99.9%</span>
+<span class="text-xs text-slate-400 uppercase tracking-widest">Uptime</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: FEATURES -->
+<section class="py-24 bg-white px-12" id="features">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="text-4xl font-black text-[#181c20] tracking-tight mb-4">Everything a Public Leader Needs</h2>
+<div class="h-1.5 w-24 bg-[#FF8C00] rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature Card 1 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">map</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">Live Constituency Map</h3>
+<p class="text-slate-600 leading-relaxed">Visualize demographic shifts and public grievances across your administrative zone in real-time.</p>
+</div>
+<!-- Feature Card 2 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">newspaper</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">AI News Intelligence</h3>
+<p class="text-slate-600 leading-relaxed">Stay ahead of public sentiment with automated sentiment analysis across regional and national media.</p>
+</div>
+<!-- Feature Card 3 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">edit_note</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">Speech Drafting Studio</h3>
+<p class="text-slate-600 leading-relaxed">Craft persuasive, localized narratives for rallies and official statements in minutes, not hours.</p>
+</div>
+<!-- Feature Card 4 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">description</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">Document Intelligence</h3>
+<p class="text-slate-600 leading-relaxed">Instantly summarize massive policy briefs and legal documents to extract key legislative impacts.</p>
+</div>
+<!-- Feature Card 5 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">mic</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">Meeting Summarizer</h3>
+<p class="text-slate-600 leading-relaxed">Convert cabinet meetings into actionable tasks with multi-speaker identification and tone analysis.</p>
+</div>
+<!-- Feature Card 6 -->
+<div class="p-8 rounded-[1rem] border border-[#E5E9F2] hover:shadow-2xl transition-all group">
+<div class="w-12 h-12 bg-[#ff8c00]/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[#904d00] text-3xl">analytics</span>
+</div>
+<h3 class="text-xl font-bold text-[#181c20] mb-3">Constituency Analytics</h3>
+<p class="text-slate-600 leading-relaxed">Deep-dive into performance metrics of public schemes with intuitive, leader-ready dashboards.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: HOW IT WORKS -->
+<section class="py-24 bg-[#F4F6FB] px-12" id="process">
+<div class="max-w-7xl mx-auto text-center">
+<h2 class="text-4xl font-black text-[#181c20] mb-16 tracking-tight">From Data to Decision in 4 Steps</h2>
+<div class="relative flex flex-col md:flex-row justify-between items-start gap-12 px-4">
+<!-- Connector Line (Desktop) -->
+<div class="hidden md:block absolute top-10 left-0 w-full h-px border-t-2 border-dashed border-[#0D1B2A]/20 -z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center flex-1">
+<div class="w-20 h-20 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center text-3xl font-bold mb-6 shadow-xl">1</div>
+<h4 class="text-xl font-bold text-[#181c20] mb-2">Connect</h4>
+<p class="text-slate-500 max-w-[240px]">Sync your official data streams and news feeds securely.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center flex-1">
+<div class="w-20 h-20 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center text-3xl font-bold mb-6 shadow-xl">2</div>
+<h4 class="text-xl font-bold text-[#181c20] mb-2">Monitor</h4>
+<p class="text-slate-500 max-w-[240px]">AI tracks developments 24/7 across every touchpoint.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center flex-1">
+<div class="w-20 h-20 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center text-3xl font-bold mb-6 shadow-xl">3</div>
+<h4 class="text-xl font-bold text-[#181c20] mb-2">Analyze</h4>
+<p class="text-slate-500 max-w-[240px]">Receive context-aware insights powered by Sovereign LLMs.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center flex-1">
+<div class="w-20 h-20 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center text-3xl font-bold mb-6 shadow-xl">4</div>
+<h4 class="text-xl font-bold text-[#181c20] mb-2">Act</h4>
+<p class="text-slate-500 max-w-[240px]">Deploy drafted responses or policy changes with confidence.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: TEAM -->
+<!-- SECTION 5: CTA BANNER -->
+<section class="py-24 px-6">
+<div class="max-w-6xl mx-auto rounded-[2rem] bg-[#0D1B2A] relative overflow-hidden p-12 md:p-20 text-center">
+<div class="absolute inset-0 noise-overlay opacity-10 pointer-events-none"></div>
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-[#FF8C00]/10 blur-[80px] rounded-full"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/10 blur-[80px] rounded-full"></div>
+<div class="relative z-10 space-y-8">
+<h2 class="text-4xl md:text-5xl font-black text-white tracking-tight">Ready to Transform Governance?</h2>
+<p class="text-[#94A3B8] text-lg max-w-2xl mx-auto">Join the new era of public leadership. Start making data-driven decisions that impact millions today.</p>
+<button class="bg-[#FF8C00] text-[#2f1500] px-10 py-5 rounded-md font-bold text-xl hover:opacity-90 transition-all active:scale-95 inline-flex items-center gap-3">
+                        Get Started Free <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-[#f7f9fe] dark:bg-[#0D1B2A] border-t border-[#ddc1ae]/15 flex flex-col md:flex-row justify-between items-center px-12 py-8 max-w-full">
+<div class="flex flex-col items-center md:items-start space-y-2">
+<div class="text-lg font-black text-[#904d00] font-['Inter'] tracking-wide uppercase">AI Co-Pilot</div>
+<p class="text-slate-500 dark:text-slate-400 font-['Inter'] text-sm tracking-wide uppercase text-center md:text-left">© 2024 Sovereign Intelligence. Government of India Initiative.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 my-8 md:my-0">
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-sm tracking-wide uppercase hover:text-[#FF8C00] transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-sm tracking-wide uppercase hover:text-[#FF8C00] transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-sm tracking-wide uppercase hover:text-[#FF8C00] transition-colors opacity-80 hover:opacity-100" href="#">API Documentation</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-sm tracking-wide uppercase hover:text-[#FF8C00] transition-colors opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+</footer>
+</body></html>

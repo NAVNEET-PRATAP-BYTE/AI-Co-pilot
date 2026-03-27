@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Intelligence | Live Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e0e2e7",
+                        "surface": "#f7f9fe",
+                        "primary-container": "#ff8c00",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "on-secondary-container": "#1d3989",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e2e7",
+                        "inverse-on-surface": "#eff1f6",
+                        "surface-container-low": "#f1f4f9",
+                        "surface-bright": "#f7f9fe",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef3",
+                        "tertiary-container": "#9dabbf",
+                        "secondary": "#4059aa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary-fixed": "#00164e",
+                        "on-tertiary-fixed": "#0f1c2c",
+                        "on-primary-fixed": "#2f1500",
+                        "secondary-fixed": "#dce1ff",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#904d00",
+                        "on-tertiary-container": "#324050",
+                        "primary-fixed": "#ffdcc3",
+                        "on-surface": "#181c20",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "outline": "#897362",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#bac8dc",
+                        "on-surface-variant": "#564334",
+                        "secondary-container": "#8fa7fe",
+                        "on-tertiary-fixed-variant": "#3a4859",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#904d00",
+                        "on-background": "#181c20",
+                        "inverse-primary": "#ffb77d",
+                        "surface-container-high": "#e6e8ed",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadf",
+                        "on-primary-container": "#623200",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fe",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#d6e4f9",
+                        "outline-variant": "#ddc1ae",
+                        "primary-fixed-dim": "#ffb77d",
+                        "inverse-surface": "#2d3135",
+                        "tertiary": "#525f71"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: radial-gradient(circle at center, transparent 0%, rgba(13, 27, 42, 0.05) 100%);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #eceef3; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden h-screen flex relative">
+<!-- FLOATING SIDEBAR TOGGLE -->
+<button class="fixed left-0 top-1/2 -translate-y-1/2 z-50 bg-white shadow-lg border border-slate-200 rounded-r-xl w-8 h-16 flex items-center justify-center hover:bg-slate-50 transition-colors group">
+<span class="material-symbols-outlined text-[#1E3A8A] font-bold group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<!-- MAIN CONTENT WRAPPER -->
+<main class="flex-1 flex flex-col h-screen relative w-full">
+<!-- TOP NAVBAR -->
+<header class="h-20 bg-white/80 backdrop-blur-xl flex justify-between items-center px-12 sticky top-0 z-40 border-b border-slate-100">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors text-sm font-medium group">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Back
+                </button>
+<div class="h-6 w-[1px] bg-slate-200"></div>
+<h2 class="text-[20px] font-semibold text-[#0D1B2A] tracking-tight">Constituency Map</h2>
+</div>
+<div class="flex-1 max-w-md mx-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-slate-400 transition-all" placeholder="Search ward, locality, landmark..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container text-on-surface-variant rounded-lg text-sm font-semibold hover:bg-surface-container-high transition-colors">
+                    Layers
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container rounded-lg text-slate-600 hover:text-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU5sCJNm66nvSiHSsGwk8wtOkHt3TY8wUk6UdDpdfhZwQZPqPY6otu7jm2f8IjxlIer30o01nPcd_HkSOJ8Bce5ISU00XEXq_CkpuXBhrcf3DgI0jPABfm-m7MunA0-35COmqpwgtuZlyImdDl9vHo4Er352z6rK_oP7gqlVQ58992Jmn2k4VbQFCE7ZO-QTbypOryN7egzAWkCB5HFuT49JhWPjaWsDeQrb-rvDmfjrY1NOMROVPimD1GSJCCBa8owy_rZPrh4QM"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- MAP CANVAS -->
+<div class="flex-1 relative bg-[#f0f2f5]">
+<!-- Placeholder for Map -->
+<div class="absolute inset-0 bg-cover bg-center grayscale-[0.2] opacity-80" data-location="New Delhi" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0To-bkYN8jWZcImOMUgKkSGx71subdkdHtSSXyw0eXb4tM5qAAR6TBd61Mp06ietgHdEsa701dH7ltn7lkqXmg1Yfj1IESETwd61jdvZ4rVc_MwRXaKi4TYGMf_mdBFwh4N4f59fOKh_ahTYRv28IhvyAoGNMqs9sEo7vAUvRHdMnhWyCv8FBxlmAySN3SMCmPnjRmzWomrooDM9oEklV-FjWVWosGigPvrS0zSN9jOLAu_Usp9PTjMalnsJqr3NjblmCjZEn0Ng')"></div>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- VISUAL OVERLAYS -->
+<div class="absolute top-1/3 left-1/4 w-64 h-64 bg-primary-container/40 blur-[80px] rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/3 w-96 h-96 bg-error/20 blur-[100px] rounded-full"></div>
+<div class="absolute top-1/2 left-0 w-full h-[6px] bg-[#16A34A]/40 -rotate-12 blur-[1px]"></div>
+<div class="absolute top-[45%] left-0 w-full h-[6px] bg-[#DC2626]/60 rotate-6 blur-[1px]"></div>
+<div class="absolute top-1/2 left-[45%] flex flex-col items-center">
+<div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-xl">12</div>
+<div class="w-1 h-2 bg-black"></div>
+</div>
+<div class="absolute top-[38%] left-[52%]">
+<span class="material-symbols-outlined text-secondary drop-shadow-md" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<!-- LOCATION CLICK POPUP -->
+<div class="absolute top-[42%] left-[46%] z-30 translate-x-4">
+<div class="bg-white rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-4 min-w-[220px] border border-surface-container">
+<div class="flex items-start justify-between mb-2">
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Ward 12</p>
+<h4 class="text-sm font-bold text-[#0D1B2A]">Naya Chowk</h4>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-sm cursor-pointer">close</span>
+</div>
+<div class="flex gap-4 mb-3">
+<div>
+<p class="text-[10px] text-slate-500">Traffic</p>
+<p class="text-xs font-bold text-error">HIGH</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500">Crowd</p>
+<p class="text-xs font-bold text-on-surface">85%</p>
+</div>
+</div>
+<a class="block text-center py-2 bg-primary-container/10 text-primary font-bold text-xs rounded-lg hover:bg-primary-container/20 transition-colors" href="#">View Details</a>
+</div>
+</div>
+<!-- FLOATING CONTROLS -->
+<div class="absolute bottom-10 left-10 z-30 w-[240px]">
+<div class="bg-white rounded-2xl shadow-[0_32px_64px_-16px_rgba(13,27,42,0.15)] overflow-hidden">
+<div class="p-5 border-b border-surface-container flex items-center justify-between">
+<span class="text-sm font-bold text-[#0D1B2A]">Map Layers</span>
+<span class="material-symbols-outlined text-slate-400 text-sm cursor-pointer">remove</span>
+</div>
+<div class="p-5 space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+<span class="text-xs font-medium text-slate-600 group-hover:text-on-surface">Traffic Flow</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-[#FF8C00]"></span>
+<span class="text-xs font-medium text-slate-600 group-hover:text-on-surface">Crowd Density</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+<span class="text-xs font-medium text-slate-600 group-hover:text-on-surface">Incidents</span>
+</label>
+<div class="pt-4 border-t border-surface-container">
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">TIME FILTER</p>
+<div class="flex p-1 bg-surface-container rounded-xl">
+<button class="flex-1 py-1.5 px-2 bg-white rounded-lg shadow-sm text-[10px] font-bold text-primary flex items-center justify-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-[#16A34A] rounded-full animate-pulse"></span>
+                                        Live
+                                    </button>
+<button class="flex-1 py-1.5 px-2 text-[10px] font-bold text-slate-500 hover:text-on-surface">24 Hours</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE PANEL -->
+<aside class="w-[320px] bg-white border-l border-[#E5E9F2] h-full overflow-y-auto z-40 bg-[#F4F6FB]">
+<!-- Section 1 -->
+<div class="border-b border-[#E5E9F2]">
+<button class="w-full flex items-center justify-between p-6 text-left group">
+<span class="text-xs font-black uppercase tracking-widest text-slate-400">Selected Location</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">remove</span>
+</button>
+<div class="px-6 pb-6 space-y-4">
+<div>
+<h3 class="text-sm font-semibold text-[#0D1B2A]">Ward 12, Sector 4</h3>
+<div class="flex gap-2 mt-2">
+<span class="px-2 py-0.5 bg-error/10 text-error text-[10px] font-bold rounded">High congestion</span>
+<span class="px-2 py-0.5 bg-error/10 text-error text-[10px] font-bold rounded">85% capacity</span>
+</div>
+</div>
+<!-- AI Insight Card (Bharat Sentinel AI Styling) -->
+<div class="bg-[#FFF3E0] border-l-[3px] border-[#FF8C00] p-4 rounded-r-xl">
+<div class="flex items-center gap-2 mb-1 text-[#FF8C00]">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<p class="text-[11px] font-black uppercase tracking-tight">AI Insight</p>
+</div>
+<p class="text-xs text-[#904d00] leading-relaxed font-mono">
+                                Rush hour peak expected in 45 mins. Redirecting Ward 12 outflow to Bypass 4 suggested to mitigate gridlock.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 px-3 bg-secondary/10 text-secondary font-bold text-[11px] rounded-lg hover:bg-secondary/20 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">edit_note</span>
+                                Log Incident
+                            </button>
+<button class="py-2.5 px-3 bg-white text-slate-600 font-bold text-[11px] rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                                Complaints
+                            </button>
+</div>
+</div>
+</div>
+<!-- Section 2 -->
+<div class="border-b border-[#E5E9F2]">
+<button class="w-full flex items-center justify-between p-6 text-left group">
+<span class="text-xs font-black uppercase tracking-widest text-slate-400">Active Incidents</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">remove</span>
+</button>
+<div class="px-6 pb-6 space-y-3">
+<div class="p-3 bg-white border border-slate-100 rounded-xl flex gap-3 items-center group cursor-pointer hover:border-primary/20 transition-all shadow-sm">
+<div class="w-1.5 h-8 bg-error rounded-full"></div>
+<div class="flex-1">
+<p class="text-[11px] font-bold text-[#0D1B2A]">Main Market Circle</p>
+<div class="flex items-center justify-between mt-1">
+<span class="text-[10px] text-slate-500">Unsafe Gathering</span>
+<span class="text-[9px] font-bold text-slate-400">2m ago</span>
+</div>
+</div>
+</div>
+<div class="p-3 bg-white border border-slate-100 rounded-xl flex gap-3 items-center group cursor-pointer hover:border-primary/20 transition-all shadow-sm">
+<div class="w-1.5 h-8 bg-primary-container rounded-full"></div>
+<div class="flex-1">
+<p class="text-[11px] font-bold text-[#0D1B2A]">Water Main Burst</p>
+<div class="flex items-center justify-between mt-1">
+<span class="text-[10px] text-slate-500">Utility Alert</span>
+<span class="text-[9px] font-bold text-slate-400">14m ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3 -->
+<div class="border-b border-[#E5E9F2]">
+<button class="w-full flex items-center justify-between p-6 text-left group">
+<span class="text-xs font-black uppercase tracking-widest text-slate-400">Congestion Hotspots</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">remove</span>
+</button>
+<div class="px-6 pb-6 space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] mb-1">
+<span class="font-bold text-[#0D1B2A]">Ward 12</span>
+<span class="text-error font-black">85%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] mb-1">
+<span class="font-bold text-[#0D1B2A]">Central Metro</span>
+<span class="text-error font-black">72%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[72%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4 -->
+<div>
+<button class="w-full flex items-center justify-between p-6 text-left group">
+<span class="text-xs font-black uppercase tracking-widest text-slate-400">Quick Report</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">remove</span>
+</button>
+<div class="px-6 pb-8 space-y-4">
+<div class="space-y-4">
+<select class="w-full bg-white border border-slate-200 rounded-lg text-[11px] font-bold focus:ring-1 focus:ring-primary h-10 px-3">
+<option>Infrastructure Issue</option>
+<option>Safety Incident</option>
+<option>Traffic Blockage</option>
+</select>
+<textarea class="w-full bg-white border border-slate-200 rounded-lg text-xs p-3 min-h-[80px] focus:ring-1 focus:ring-primary placeholder:text-slate-400" placeholder="Describe the situation..."></textarea>
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-black uppercase tracking-widest text-[10px] rounded-lg shadow-lg shadow-primary-container/20 hover:scale-[1.02] transition-transform active:scale-95">
+                                Submit Report
+                            </button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

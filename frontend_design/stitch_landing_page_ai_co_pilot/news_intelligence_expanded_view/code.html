@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Intelligence | News Intelligence Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .ai-mono { font-family: 'JetBrains Mono', monospace; }
+        .sidebar-gradient { background: linear-gradient(180deg, #0D1B2A 0%, #1E3A8A 100%); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#00164e",
+                "surface-tint": "#904d00",
+                "secondary-fixed": "#dce1ff",
+                "primary-fixed": "#ffdcc3",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#3a4859",
+                "surface": "#f7f9fe",
+                "on-secondary-container": "#1d3989",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#bac8dc",
+                "error-container": "#ffdad6",
+                "surface-dim": "#d8dadf",
+                "secondary-fixed-dim": "#b6c4ff",
+                "primary-fixed-dim": "#ffb77d",
+                "outline": "#897362",
+                "tertiary": "#525f71",
+                "on-tertiary-fixed": "#0f1c2c",
+                "surface-variant": "#e0e2e7",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#eff1f6",
+                "on-secondary-fixed-variant": "#264191",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "secondary": "#4059aa",
+                "on-background": "#181c20",
+                "background": "#f7f9fe",
+                "surface-container-high": "#e6e8ed",
+                "on-primary-container": "#623200",
+                "surface-bright": "#f7f9fe",
+                "inverse-surface": "#2d3135",
+                "on-surface-variant": "#564334",
+                "surface-container": "#eceef3",
+                "primary-container": "#ff8c00",
+                "on-primary-fixed": "#2f1500",
+                "on-tertiary-container": "#324050",
+                "surface-container-low": "#f1f4f9",
+                "on-surface": "#181c20",
+                "tertiary-container": "#9dabbf",
+                "secondary-container": "#8fa7fe",
+                "inverse-primary": "#ffb77d",
+                "outline-variant": "#ddc1ae",
+                "on-primary-fixed-variant": "#6e3900",
+                "tertiary-fixed": "#d6e4f9",
+                "surface-container-highest": "#e0e2e7",
+                "primary": "#904d00",
+                "on-error": "#ffffff"
+              },
+              fontFamily: {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- Floating Collapse/Expand Trigger -->
+<button aria-label="Expand Sidebar" class="fixed left-0 top-1/2 -translate-y-1/2 z-50 bg-surface-container-lowest shadow-lg border border-surface-variant rounded-r-xl p-1.5 flex items-center justify-center hover:bg-secondary-fixed transition-all group active:scale-95">
+<span class="material-symbols-outlined text-[#1E3A8A] font-black" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Main Content Shell -->
+<main class="w-full min-h-screen relative">
+<!-- TopNavBar Component (Shared Anchor) -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-[#f7f9fe]/80 dark:bg-[#0D1B2A]/80 backdrop-blur-xl z-40 flex justify-between items-center px-12 transition-all ease-in-out duration-300">
+<div class="flex items-center space-x-8">
+<h1 class="text-lg font-black text-[#FF8C00] tracking-tighter uppercase mr-4">Sovereign Intelligence</h1>
+<span class="text-lg font-bold text-[#4059aa] dark:text-[#f7f9fe] border-l border-surface-variant pl-8">National Oversight</span>
+<nav class="hidden lg:flex space-x-6">
+<a class="font-['Inter'] text-sm font-semibold text-[#4059aa] dark:text-slate-300 hover:text-[#904d00] transition-colors" href="#">Executive Summary</a>
+<a class="font-['Inter'] text-sm font-semibold text-[#904d00] border-b-2 border-[#ff8c00] pb-1" href="#">State Metrics</a>
+<a class="font-['Inter'] text-sm font-semibold text-[#4059aa] dark:text-slate-300 hover:text-[#904d00] transition-colors" href="#">Global Impact</a>
+</nav>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-md text-sm w-64 focus:ring-1 focus:ring-primary-container outline-none transition-all" placeholder="Intelligence Search..." type="text"/>
+</div>
+<div class="flex items-center space-x-3">
+<button class="p-2 hover:bg-[#eceef3] dark:hover:bg-white/5 rounded-md transition-all">
+<span class="material-symbols-outlined text-[#4059aa]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#eceef3] dark:hover:bg-white/5 rounded-md transition-all">
+<span class="material-symbols-outlined text-[#4059aa]" data-icon="history_edu">history_edu</span>
+</button>
+<button class="p-2 hover:bg-[#eceef3] dark:hover:bg-white/5 rounded-md transition-all">
+<span class="material-symbols-outlined text-[#4059aa]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<section class="pt-24 px-12 pb-12">
+<!-- Header & Stats Row -->
+<div class="flex flex-col gap-8">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Intelligence Feed</h2>
+<p class="text-outline text-sm font-medium mt-1">Real-time situational awareness across all administrative sectors.</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-outline tracking-widest uppercase">Last Updated</p>
+<p class="text-sm font-bold text-secondary">MARCH 14, 2024 • 12:40 PM IST</p>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-5 gap-6">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<p class="text-[10px] font-bold text-outline tracking-wider uppercase">Total Articles</p>
+<div class="mt-2 flex items-baseline space-x-2">
+<span class="text-2xl font-black text-on-surface">1,247</span>
+<span class="text-[10px] font-bold text-primary">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-b-4 border-green-500">
+<p class="text-[10px] font-bold text-outline tracking-wider uppercase">Positive</p>
+<div class="mt-2 text-2xl font-black text-green-600">42%</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-b-4 border-red-500">
+<p class="text-[10px] font-bold text-outline tracking-wider uppercase">Negative</p>
+<div class="mt-2 text-2xl font-black text-red-600">28%</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-b-4 border-slate-300">
+<p class="text-[10px] font-bold text-outline tracking-wider uppercase">Neutral</p>
+<div class="mt-2 text-2xl font-black text-slate-500">30%</div>
+</div>
+<div class="bg-primary-fixed p-5 rounded-xl shadow-sm flex flex-col justify-between">
+<p class="text-[10px] font-bold text-on-primary-fixed-variant tracking-wider uppercase">Trending Topics</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-2xl font-black text-on-primary-fixed">15</span>
+<span class="material-symbols-outlined text-on-primary-fixed-variant" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest p-2 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button class="px-6 py-2 bg-surface-container-lowest text-on-surface font-bold text-sm rounded-md shadow-sm">All News</button>
+<button class="px-6 py-2 text-outline hover:text-on-surface font-semibold text-sm transition-colors">Critical</button>
+<button class="px-6 py-2 text-outline hover:text-on-surface font-semibold text-sm transition-colors">My Constituency</button>
+<button class="px-6 py-2 text-outline hover:text-on-surface font-semibold text-sm transition-colors">Bookmarked</button>
+</div>
+<div class="flex items-center space-x-4 pr-4">
+<div class="h-6 w-px bg-outline-variant/30"></div>
+<div class="flex items-center space-x-2 overflow-x-auto max-w-md no-scrollbar">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded-full uppercase cursor-pointer whitespace-nowrap">Infrastructure</span>
+<span class="px-3 py-1 bg-surface-container-high text-outline text-[10px] font-bold rounded-full uppercase cursor-pointer hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors whitespace-nowrap">Water Security</span>
+<span class="px-3 py-1 bg-surface-container-high text-outline text-[10px] font-bold rounded-full uppercase cursor-pointer hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors whitespace-nowrap">Digital India</span>
+<span class="px-3 py-1 bg-surface-container-high text-outline text-[10px] font-bold rounded-full uppercase cursor-pointer hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors whitespace-nowrap">Safety</span>
+</div>
+<button class="p-2 bg-surface-container-high rounded-lg text-on-surface">
+<span class="material-symbols-outlined text-lg" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+<!-- 2-Column Layout -->
+<div class="flex gap-12 mt-4">
+<!-- NEWS FEED (Left 65%) -->
+<div class="flex-[0.65] space-y-8">
+<!-- News Card Expanded -->
+<article class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border-l-4 border-red-500">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="article">article</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">The Financial Times • 4m ago</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-black rounded-md uppercase tracking-tighter">CRITICAL PRIORITY</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface leading-tight mb-3">Supply Chain Disruption in Maharashtra Manufacturing Hub: Impact on Q3 Estimates</h3>
+<p class="text-outline text-sm leading-relaxed mb-6">Recent logistics bottlenecks in the Chakan industrial belt have led to a 14% drop in output efficiency over the last 72 hours. Administrative intervention requested to clear regional cargo delays...</p>
+<!-- AI Summary Sub-Card -->
+<div class="bg-primary-fixed/30 rounded-xl p-6 border-t-2 border-primary-container">
+<div class="flex items-center space-x-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+<span class="text-xs font-bold text-primary uppercase tracking-widest">AI Intelligence Summary</span>
+</div>
+<ul class="ai-mono text-xs text-on-primary-fixed-variant space-y-3">
+<li class="flex items-start">
+<span class="mr-2 text-primary">▶</span>
+<span>Primary cause: Unseasonal heavy rainfall affecting secondary road networks near Pune.</span>
+</li>
+<li class="flex items-start">
+<span class="mr-2 text-primary">▶</span>
+<span>Economic impact: Estimated daily loss of ₹42 Crores in state revenue if unresolved.</span>
+</li>
+<li class="flex items-start">
+<span class="mr-2 text-primary">▶</span>
+<span>Recommendation: Deploy rapid-response highway drainage teams; coordinate with local rail-freight alternatives.</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-container flex justify-between items-center">
+<div class="flex space-x-2">
+<span class="text-[10px] font-bold bg-secondary-container/20 text-secondary px-3 py-1 rounded-full uppercase">Infrastructure</span>
+<span class="text-[10px] font-bold bg-error-container/20 text-error px-3 py-1 rounded-full uppercase">High Economic Impact</span>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- News Card Standard 1 -->
+<article class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border-l-4 border-amber-500">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Tech India Bureau • 1h ago</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-[#ffb77d] text-[#6e3900] text-[10px] font-black rounded-md uppercase tracking-tighter">HIGH PRIORITY</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2">New Data Privacy Compliance Framework for Municipal E-Governance</h3>
+<p class="text-outline text-sm leading-relaxed mb-4">The Ministry of Electronics is set to release revised guidelines for data encryption standards at the district level. Implementation timeline expected within the next fiscal quarter...</p>
+<div class="flex items-center space-x-4">
+<span class="text-[10px] font-bold bg-secondary-container/20 text-secondary px-3 py-1 rounded-full uppercase">Digital Governance</span>
+<span class="text-[10px] font-bold bg-surface-container-high text-outline px-3 py-1 rounded-full uppercase">Positive Sentiment</span>
+</div>
+</div>
+</article>
+<!-- News Card Standard 2 -->
+<article class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border-l-4 border-blue-400">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+<img class="w-6 h-6 object-contain" data-alt="Icon representing renewable energy with a sun and wind turbine motif" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3DOO9oDxQqPkyDzlopuJLiAQULmOtHzkQarvENvSVXNZSUngG3FQDRcAYxMUIuSu1ViA408nf6rWUWCpCYtQzPTJziZmrkOxOBkKaOcwZu7VayHUZZ1hFGX6vfN84PJw881TaDmOZs_DB0wif5B-xb592jMYI0MCXT9bowTcZdN7bAVIOPLMULWHl_--QllU25FpnHn40c8QQJZk28F7wS75at_VnSWTIp_c3VWNCfl6CGiK4hIBVIPSmdVlMSYKUfqa-T_lDJH4"/>
+</div>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Energy Monthly • 3h ago</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-surface-container-high text-outline text-[10px] font-black rounded-md uppercase tracking-tighter">ROUTINE</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2">Solar Farm Expansion in Gujarat Surpasses Quarterly Targets</h3>
+<p class="text-outline text-sm leading-relaxed mb-4">Additional 400MW capacity successfully integrated into the western grid, marking a significant milestone for renewable energy penetration goals...</p>
+<div class="flex items-center space-x-4">
+<span class="text-[10px] font-bold bg-secondary-container/20 text-secondary px-3 py-1 rounded-full uppercase">Energy</span>
+<span class="text-[10px] font-bold bg-green-100 text-green-700 px-3 py-1 rounded-full uppercase">Strong Positive</span>
+</div>
+</div>
+</article>
+</div>
+<!-- ANALYTICS PANEL (Right 35%) -->
+<div class="flex-[0.35] space-y-10">
+<!-- AI Brief Card -->
+<div class="bg-primary-fixed p-6 rounded-2xl shadow-sm border-t-8 border-primary-container">
+<h4 class="text-sm font-black text-on-primary-fixed uppercase tracking-wider mb-4 flex items-center">
+<span class="material-symbols-outlined mr-2" data-icon="electric_bolt" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+                            Sovereign Morning Brief
+                        </h4>
+<div class="ai-mono text-[11px] leading-relaxed text-on-primary-fixed-variant space-y-4">
+<div class="pb-3 border-b border-primary-container/20">
+<p class="font-bold text-on-primary-fixed mb-1">• INFRASTRUCTURE WATCH</p>
+<p>Delhi-Mumbai Expressway corridor seeing 4% increase in traffic volume post-toll adjustment.</p>
+</div>
+<div class="pb-3 border-b border-primary-container/20">
+<p class="font-bold text-on-primary-fixed mb-1">• AGRI-MARKET PULSE</p>
+<p>Wheat procurement prices stabilizing in Punjab markets as moisture levels normalize.</p>
+</div>
+<div>
+<p class="font-bold text-on-primary-fixed mb-1">• DIPLOMATIC FEED</p>
+<p>ASEAN-India trade summit scheduled for next Friday. Focus on maritime security.</p>
+</div>
+</div>
+<button class="mt-6 w-full py-2 bg-on-primary-fixed text-primary-fixed text-[10px] font-bold rounded-md uppercase tracking-widest hover:opacity-90 transition-opacity">
+                            Listen to Audio Brief
+                        </button>
+</div>
+<!-- Sentiment Distribution -->
+<div>
+<h4 class="text-xs font-bold text-outline uppercase tracking-widest mb-6">Sentiment Analysis</h4>
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<div class="relative w-32 h-32 mx-auto mb-8">
+<div class="w-full h-full rounded-full" style="background: conic-gradient(#16a34a 0% 42%, #e2e8f0 42% 72%, #dc2626 72% 100%);"></div>
+<div class="absolute inset-4 bg-white rounded-full flex items-center justify-center flex-col">
+<span class="text-xl font-black text-on-surface">1.2k</span>
+<span class="text-[8px] font-bold text-outline uppercase">Articles</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold text-outline uppercase">Positive</span>
+</div>
+<span class="text-xs font-black text-on-surface">42%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-[10px] font-bold text-outline uppercase">Neutral</span>
+</div>
+<span class="text-xs font-black text-on-surface">30%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<span class="text-[10px] font-bold text-outline uppercase">Negative</span>
+</div>
+<span class="text-xs font-black text-on-surface">28%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Topic Volume Trend -->
+<div>
+<h4 class="text-xs font-bold text-outline uppercase tracking-widest mb-6">Volume Trend (7D)</h4>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<div class="flex items-end justify-between h-32 space-x-2">
+<div class="bg-secondary-container w-full h-[60%] rounded-t-sm opacity-40"></div>
+<div class="bg-secondary-container w-full h-[45%] rounded-t-sm opacity-40"></div>
+<div class="bg-secondary-container w-full h-[75%] rounded-t-sm opacity-40"></div>
+<div class="bg-secondary-container w-full h-[90%] rounded-t-sm opacity-40"></div>
+<div class="bg-secondary-container w-full h-[55%] rounded-t-sm opacity-40"></div>
+<div class="bg-secondary-container w-full h-[85%] rounded-t-sm opacity-40"></div>
+<div class="bg-primary-container w-full h-full rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-3">
+<span class="text-[8px] font-bold text-outline uppercase">Mon</span>
+<span class="text-[8px] font-bold text-on-surface uppercase font-black">Today</span>
+</div>
+</div>
+</div>
+<!-- Trending Topics List -->
+<div>
+<h4 class="text-xs font-bold text-outline uppercase tracking-widest mb-6">Trending Topics</h4>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<span class="text-xs font-black text-secondary">01</span>
+<span class="text-sm font-bold text-on-surface">Digital India Bhashini</span>
+</div>
+<span class="material-symbols-outlined text-green-500 text-lg" data-icon="trending_up">trending_up</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<span class="text-xs font-black text-secondary">02</span>
+<span class="text-sm font-bold text-on-surface">Semiconductor FAB</span>
+</div>
+<span class="material-symbols-outlined text-green-500 text-lg" data-icon="trending_up">trending_up</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<span class="text-xs font-black text-secondary">03</span>
+<span class="text-sm font-bold text-on-surface">Agri-Export Policy</span>
+</div>
+<span class="material-symbols-outlined text-amber-500 text-lg" data-icon="trending_flat">trending_flat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

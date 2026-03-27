@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Constituency Analytics | Sovereign Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#bac8dc",
+              "outline": "#897362",
+              "primary-container": "#ff8c00",
+              "on-secondary-container": "#1d3989",
+              "inverse-surface": "#2d3135",
+              "secondary-fixed-dim": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e6e8ed",
+              "primary-fixed-dim": "#ffb77d",
+              "on-secondary-fixed-variant": "#264191",
+              "surface-container-low": "#f1f4f9",
+              "on-primary": "#ffffff",
+              "secondary-container": "#8fa7fe",
+              "background": "#f7f9fe",
+              "surface": "#f7f9fe",
+              "outline-variant": "#ddc1ae",
+              "on-error": "#ffffff",
+              "primary-fixed": "#ffdcc3",
+              "on-tertiary-fixed": "#0f1c2c",
+              "tertiary": "#525f71",
+              "inverse-primary": "#ffb77d",
+              "tertiary-fixed": "#d6e4f9",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#623200",
+              "on-tertiary-fixed-variant": "#3a4859",
+              "inverse-on-surface": "#eff1f6",
+              "on-primary-fixed": "#2f1500",
+              "secondary": "#4059aa",
+              "surface-container": "#eceef3",
+              "on-primary-fixed-variant": "#6e3900",
+              "surface-dim": "#d8dadf",
+              "surface-container-highest": "#e0e2e7",
+              "on-tertiary-container": "#324050",
+              "error": "#ba1a1a",
+              "tertiary-container": "#9dabbf",
+              "secondary-fixed": "#dce1ff",
+              "surface-tint": "#904d00",
+              "on-surface-variant": "#564334",
+              "primary": "#904d00",
+              "on-background": "#181c20",
+              "surface-bright": "#f7f9fe",
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e0e2e7",
+              "on-secondary-fixed": "#00164e",
+              "on-error-container": "#93000a",
+              "on-surface": "#181c20"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "1rem", "xl": "1.5rem", "md": "0.625rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      body { font-family: 'Inter', sans-serif; background-color: #f7f9fe; }
+      .gauge-svg { transform: rotate(-90deg); }
+      .glass-card { backdrop-filter: blur(12px); border: 1px solid rgba(221, 193, 174, 0.15); }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Menu Trigger Floating Icon -->
+<button aria-label="Open Menu" class="fixed left-0 top-1/2 -translate-y-1/2 z-[60] bg-white w-8 h-12 flex items-center justify-center rounded-r-lg shadow-lg border border-l-0 border-outline-variant/20 hover:bg-slate-50 transition-colors text-[#1E3A8A]">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- TopNavBar (Authority Source: JSON) -->
+<header class="fixed top-0 right-0 left-0 z-40 flex justify-between items-center px-12 h-20 bg-[#f7f9fe]/80 backdrop-blur-xl border-b border-surface-container">
+<div class="flex items-center gap-8">
+<div class="flex flex-col">
+<h1 class="text-sm font-black text-[#0D1B2A] leading-none">Sovereign Intelligence</h1>
+<p class="text-[9px] uppercase tracking-widest text-[#FF8C00] font-bold">Constituency Analytics</p>
+</div>
+<nav class="hidden lg:flex gap-8 items-center ml-4">
+<a class="text-[#4059aa] font-medium hover:text-[#ff8c00] transition-colors duration-200" href="#">Real-time Feed</a>
+<a class="text-[#4059aa] font-medium hover:text-[#ff8c00] transition-colors duration-200" href="#">State Map</a>
+<a class="text-[#4059aa] font-medium hover:text-[#ff8c00] transition-colors duration-200" href="#">Legislative Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-white px-4 py-2 rounded-md shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-sm font-semibold text-on-surface">Mar 2025</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<div class="flex items-center gap-2 bg-white px-4 py-2 rounded-md shadow-sm border border-outline-variant/15">
+<span class="text-sm font-semibold text-on-surface">All Wards</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<button class="bg-primary-container text-white px-6 py-2 rounded-md font-bold shadow-md hover:scale-[0.98] transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">ios_share</span>
+            Export Report
+        </button>
+<div class="flex gap-4 items-center pl-4 border-l border-outline-variant/20">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-primary transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Workspace (Full Width) -->
+<main class="w-full pt-32 px-12 pb-12 space-y-12">
+<!-- ROW 1: KPI CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group hover:bg-surface-container transition-colors cursor-pointer border border-surface-container">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider mb-2">Total Complaints (Month)</p>
+<div class="flex items-end justify-between">
+<h2 class="text-4xl font-black text-on-surface">247</h2>
+<span class="text-error font-bold flex items-center text-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12%
+                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group hover:bg-surface-container transition-colors cursor-pointer border border-surface-container">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider mb-2">Resolved</p>
+<div class="flex items-end justify-between">
+<h2 class="text-4xl font-black text-on-surface">198</h2>
+<span class="text-secondary font-bold flex items-center text-sm">
+<span class="material-symbols-outlined text-sm">check_circle</span> 80%
+                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group hover:bg-surface-container transition-colors cursor-pointer border border-surface-container">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider mb-2">Active Projects</p>
+<div class="flex items-end justify-between">
+<h2 class="text-4xl font-black text-on-surface">12</h2>
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden mb-1">
+<div class="bg-primary-container h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group hover:bg-surface-container transition-colors cursor-pointer border border-surface-container">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider mb-2">Budget Used</p>
+<div class="flex items-end justify-between">
+<h2 class="text-4xl font-black text-on-surface">₹1.36Cr</h2>
+<span class="text-on-surface-variant text-xs font-medium">of ₹2.0Cr</span>
+</div>
+</div>
+</div>
+<!-- ROW 2: LARGE METRIC CARDS -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Resolution Rate -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-surface-container flex flex-col items-center">
+<div class="w-full flex justify-between items-center mb-8">
+<h3 class="text-sm font-bold text-on-surface">Complaint Resolution Rate</h3>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">more_horiz</span>
+</div>
+<div class="relative w-[220px] h-[220px] flex items-center justify-center">
+<svg class="gauge-svg w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#F4F6FB" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#16A34A" stroke-dasharray="251.2" stroke-dashoffset="50.24" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-black text-[#0D1B2A]">80%</span>
+<span class="text-xs text-[#9CA3AF] font-bold tracking-tight">THIS MONTH</span>
+</div>
+</div>
+<div class="mt-8 text-[11px] font-bold text-slate-500 bg-surface-container-low px-6 py-2.5 rounded-full uppercase tracking-wider">
+                Target: <span class="text-on-surface">85%</span> | Prev: <span class="text-on-surface">74%</span>
+</div>
+</div>
+<!-- Card 2: Citizen Satisfaction -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-surface-container flex flex-col items-center">
+<div class="w-full flex justify-between items-center mb-8">
+<h3 class="text-sm font-bold text-on-surface">Citizen Satisfaction</h3>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">info</span>
+</div>
+<div class="relative w-[220px] h-[220px] flex items-center justify-center">
+<svg class="gauge-svg w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#F4F6FB" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#D97706" stroke-dasharray="251.2" stroke-dashoffset="55.26" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-black text-[#D97706]">78%</span>
+<span class="text-[10px] text-[#9CA3AF] font-bold text-center px-4 uppercase tracking-tight">Needs Improvement</span>
+</div>
+</div>
+<button class="mt-8 text-[11px] font-black text-[#ff8c00] hover:underline flex items-center gap-1 uppercase tracking-widest">
+                Analytics Deep Dive <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Card 3: Issue Categories -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-surface-container">
+<h3 class="text-sm font-bold text-on-surface mb-8">Issue Categories Distribution</h3>
+<div class="flex items-center gap-10 h-[220px] justify-center">
+<div class="relative w-[200px] h-[200px]">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#4059aa" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-width="20"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#ff8c00" stroke-dasharray="251.2" stroke-dashoffset="163" stroke-linecap="butt" stroke-width="20"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#9dabbf" stroke-dasharray="251.2" stroke-dashoffset="220" stroke-linecap="butt" stroke-width="20"></circle>
+</svg>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-sm bg-[#4059aa]"></div>
+<span class="text-[11px] font-bold text-slate-600 uppercase">Roads</span>
+<span class="text-[11px] font-black ml-auto">35%</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-sm bg-[#ff8c00]"></div>
+<span class="text-[11px] font-bold text-slate-600 uppercase">Water</span>
+<span class="text-[11px] font-black ml-auto">28%</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-sm bg-[#9dabbf]"></div>
+<span class="text-[11px] font-bold text-slate-600 uppercase">Power</span>
+<span class="text-[11px] font-black ml-auto">18%</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-sm bg-surface-container-highest"></div>
+<span class="text-[11px] font-bold text-slate-600 uppercase">Health</span>
+<span class="text-[11px] font-black ml-auto">12%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ROW 3: TREND CHARTS -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Left: Complaint Trends -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-surface-container">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-sm font-bold text-on-surface">Complaint Trends (6 Months)</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-on-surface"></div><span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Total</span></div>
+<div class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-green-500"></div><span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Resolved</span></div>
+<div class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-error"></div><span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Escalated</span></div>
+</div>
+</div>
+<div class="h-[300px] w-full relative">
+<!-- Background Grid -->
+<div class="absolute inset-0 flex flex-col justify-between">
+<div class="h-[1px] w-full bg-[#E5E9F2]"></div>
+<div class="h-[1px] w-full bg-[#E5E9F2]"></div>
+<div class="h-[1px] w-full bg-[#E5E9F2]"></div>
+<div class="h-[1px] w-full bg-[#E5E9F2]"></div>
+<div class="h-[1px] w-full bg-[#E5E9F2]"></div>
+</div>
+<!-- Chart Viz -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<path d="M0 200 Q 20% 150, 40% 180 T 70% 120 T 100% 80" fill="none" stroke="#0D1B2A" stroke-width="4"></path>
+<path d="M0 240 Q 20% 210, 40% 230 T 70% 180 T 100% 140" fill="none" stroke="#22C55E" stroke-width="4"></path>
+<path d="M0 270 Q 20% 260, 40% 275 T 70% 265 T 100% 250" fill="none" stroke="#EF4444" stroke-dasharray="5" stroke-width="3"></path>
+</svg>
+<!-- Tooltip -->
+<div class="absolute top-[35%] right-[25%] bg-white p-4 rounded-xl shadow-xl border border-outline-variant/10 z-10 w-36">
+<p class="text-[9px] font-black text-slate-400 mb-2 uppercase tracking-widest">February Analysis</p>
+<div class="space-y-1.5">
+<div class="flex justify-between font-bold text-[11px]"><span>Total Tickets</span><span>210</span></div>
+<div class="flex justify-between font-bold text-[11px] text-green-600"><span>Resolved</span><span>175</span></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 left-0 right-0 flex justify-between text-[9px] font-black text-slate-400 uppercase tracking-widest px-2">
+<span>October</span><span>November</span><span>December</span><span>January</span><span>February</span><span>March</span>
+</div>
+</div>
+</div>
+<!-- Right: Budget Utilization -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-surface-container">
+<h3 class="text-sm font-bold text-on-surface mb-8">Budget Utilization by Department</h3>
+<div class="space-y-7 h-[300px] flex flex-col justify-center">
+<div class="space-y-2.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-tight"><span>Infrastructure &amp; Works</span><span class="text-on-surface-variant font-black">₹45L / ₹60L</span></div>
+<div class="h-3.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[75%] rounded-full shadow-inner"></div>
+</div>
+</div>
+<div class="space-y-2.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-tight"><span>Water Resources Mgmt</span><span class="text-on-surface-variant font-black">₹32L / ₹40L</span></div>
+<div class="h-3.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[80%] rounded-full shadow-inner"></div>
+</div>
+</div>
+<div class="space-y-2.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-tight"><span>Public Health Services</span><span class="text-on-surface-variant font-black">₹18L / ₹50L</span></div>
+<div class="h-3.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[36%] rounded-full shadow-inner"></div>
+</div>
+</div>
+<div class="space-y-2.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-tight"><span>Sanitation &amp; Waste</span><span class="text-on-surface-variant font-black">₹28L / ₹30L</span></div>
+<div class="h-3.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[93%] rounded-full shadow-inner"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ROW 4: AI PREDICTIONS + WARD TABLE -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- AI Predictions -->
+<div class="xl:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm border-t-[4px] border-[#FF8C00] overflow-hidden flex flex-col border-x border-b border-surface-container">
+<div class="p-8">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-[#FF8C00] text-xl">psychology</span>
+<h3 class="text-base font-black text-[#0D1B2A] tracking-tight">Predictive Intelligence Intelligence</h3>
+</div>
+<p class="text-[11px] font-bold text-[#9CA3AF] uppercase tracking-widest mb-8">90-Day Rolling Forecast Engine</p>
+<div class="space-y-5">
+<div class="bg-surface-container-low p-5 rounded-lg border border-surface-container">
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-600">trending_up</span>
+<p class="text-sm font-bold text-[#0D1B2A]">15% Projected Spike in Water Complaints</p>
+</div>
+<span class="bg-green-100 text-green-700 text-[9px] px-2.5 py-1 rounded font-black uppercase tracking-widest">High Confidence</span>
+</div>
+<p class="text-[12px] leading-relaxed text-[#4B5563] ml-9">Seasonal maintenance delay expected in Sector 4. Recommend proactive tank cleaning and community notifications.</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-lg border border-surface-container">
+<div class="flex justify-between items-start mb-2">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-error">error_outline</span>
+<p class="text-sm font-bold text-[#0D1B2A]">Public Lighting Reliability Risk</p>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-[9px] px-2.5 py-1 rounded font-black uppercase tracking-widest">Medium Risk</span>
+</div>
+<p class="text-[12px] leading-relaxed text-[#4B5563] ml-9">Cluster of issues detected in Ward 7. High probability of grid instability during peak evening hours (18:00-22:00).</p>
+</div>
+</div>
+</div>
+<div class="mt-auto bg-[#0D1B2A] p-8 text-white">
+<div class="flex justify-between items-center mb-4">
+<span class="text-sm font-bold text-green-400 tracking-tight uppercase">Constituency Performance Score: IMPROVING <span class="material-symbols-outlined align-middle ml-1 text-sm">trending_up</span></span>
+<span class="font-mono text-2xl font-black">84%</span>
+</div>
+<div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[84%] shadow-[0_0_12px_rgba(34,197,94,0.4)]"></div>
+</div>
+</div>
+</div>
+<!-- Ward Performance Table -->
+<div class="xl:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col border border-surface-container">
+<div class="p-8 border-b border-surface-container bg-surface-container-low/30">
+<h3 class="text-base font-black text-[#0D1B2A] tracking-tight">Granular Ward Performance Metrics</h3>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="p-5 text-[10px] uppercase font-black text-slate-500 tracking-[0.15em]">Ward Designation</th>
+<th class="p-5 text-[10px] uppercase font-black text-slate-500 tracking-[0.15em]">Complaints</th>
+<th class="p-5 text-[10px] uppercase font-black text-slate-500 tracking-[0.15em]">Resolved</th>
+<th class="p-5 text-[10px] uppercase font-black text-slate-500 tracking-[0.15em]">CSAT</th>
+<th class="p-5 text-[10px] uppercase font-black text-slate-500 tracking-[0.15em] text-right">Status</th>
+</tr>
+</thead>
+<tbody class="text-sm font-medium">
+<tr class="bg-white hover:bg-primary-fixed/20 cursor-pointer transition-colors border-b border-surface-container/50">
+<td class="p-5 font-black text-[#0D1B2A]">Ward 01 - Heritage Dist.</td>
+<td class="p-5">32</td>
+<td class="p-5">30</td>
+<td class="p-5 text-green-600 font-black">92%</td>
+<td class="p-5 text-right">
+<span class="bg-green-100 text-green-700 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest">Optimal</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-primary-fixed/20 cursor-pointer transition-colors border-b border-surface-container/50">
+<td class="p-5 font-black text-[#0D1B2A]">Ward 04 - Commercial Hub</td>
+<td class="p-5">58</td>
+<td class="p-5">42</td>
+<td class="p-5 text-amber-600 font-black">72%</td>
+<td class="p-5 text-right">
+<span class="bg-amber-100 text-amber-700 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest">Escalated</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-primary-fixed/20 cursor-pointer transition-colors border-b border-surface-container/50">
+<td class="p-5 font-black text-[#0D1B2A]">Ward 07 - Residential Prime</td>
+<td class="p-5">84</td>
+<td class="p-5">22</td>
+<td class="p-5 text-error font-black">48%</td>
+<td class="p-5 text-right">
+<span class="bg-error-container text-error px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest">Critical</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-primary-fixed/20 cursor-pointer transition-colors border-b border-surface-container/50">
+<td class="p-5 font-black text-[#0D1B2A]">Ward 09 - Industrial Zone</td>
+<td class="p-5">24</td>
+<td class="p-5">21</td>
+<td class="p-5 text-green-600 font-black">88%</td>
+<td class="p-5 text-right">
+<span class="bg-green-100 text-green-700 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest">Good</span>
+</td>
+</tr>
+<tr class="bg-white hover:bg-primary-fixed/20 cursor-pointer transition-colors border-b border-surface-container/50">
+<td class="p-5 font-black text-[#0D1B2A]">Ward 12 - New Township</td>
+<td class="p-5">45</td>
+<td class="p-5">38</td>
+<td class="p-5 text-green-600 font-black">84%</td>
+<td class="p-5 text-right">
+<span class="bg-green-100 text-green-700 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest">Stable</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-5 bg-surface-container-low/50 flex justify-center border-t border-surface-container">
+<button class="text-[10px] font-black text-secondary uppercase tracking-[0.2em] flex items-center gap-1.5 hover:text-primary transition-all group">
+                    View Full Inventory of 24 Wards <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">keyboard_arrow_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

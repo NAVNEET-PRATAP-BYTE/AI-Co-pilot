@@ -1,0 +1,95 @@
+﻿
+> next-app@0.1.0 lint
+> eslint
+
+
+D:\ai-copilot\src\app\(dashboard)\meetings\page.tsx
+  10:10  warning  'isRecording' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  10:23  warning  'setIsRecording' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\app\(dashboard)\news\page.tsx
+   11:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  114:24  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\ai-copilot\src\app\(dashboard)\speech\page.tsx
+  12:41  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  28:14  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\app\api\ai\speech-generate\route.ts
+  22:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\ai-copilot\src\app\api\news\fetch\route.ts
+  11:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\app\layout.tsx
+   5:7  warning  'geistSans' is assigned a value but never used                                                                                                                   @typescript-eslint/no-unused-vars
+  10:7  warning  'geistMono' is assigned a value but never used                                                                                                                   @typescript-eslint/no-unused-vars
+  28:9  warning  Custom fonts not added in `pages/_document.js` will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font
+  29:9  warning  Custom fonts not added in `pages/_document.js` will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font
+
+D:\ai-copilot\src\components\analytics\AiPredictionsCard.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\analytics\AnalyticsStats.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\dashboard\AiGreeting.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\dashboard\ConstituencyMiniMap.tsx
+  16:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\ai-copilot\src\components\dashboard\QuickActionsBar.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\documents\DocumentSidebar.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\documents\DocumentViewer.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\documents\UploadZone.tsx
+  3:10  warning  'Card' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\layout\Sidebar.tsx
+  58:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\ai-copilot\src\components\meetings\MeetingRecorder.tsx
+   4:10  warning  'Button' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  11:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+  60:47  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\ai-copilot\src\components\meetings\MeetingRecorder.tsx:60:47
+  58 |             key={i} 
+  59 |             className={`w-1 rounded-full transition-all duration-300 ${isRecording ? 'bg-primary-container' : 'bg-slate-200'}`}
+> 60 |             style={{ height: isRecording ? `${Math.random() * 40 + 10}px` : '4px' }}
+     |                                               ^^^^^^^^^^^^^ Cannot call impure function
+  61 |           ></div>
+  62 |         ))}
+  63 |       </div>  react-hooks/purity
+
+D:\ai-copilot\src\components\news\AiNewsBreifing.tsx
+   3:10  warning  'Card' is defined but never used                                 @typescript-eslint/no-unused-vars
+  15:18  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\ai-copilot\src\components\news\NewsCard.tsx
+   3:16  warning  'Button' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  45:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\ai-copilot\src\components\schedule\CalendarView.tsx
+  25:69  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\ai-copilot\src\components\speech\SpeechEditor.tsx
+  4:10  warning  'cn' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\ai-copilot\src\components\speech\SpeechParamsPanel.tsx
+  4:10  warning  'Button' is defined but never used        @typescript-eslint/no-unused-vars
+  6:74  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\ai-copilot\src\components\ui\Primitives.tsx
+  4:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+Γ£û 33 problems (10 errors, 23 warnings)
+

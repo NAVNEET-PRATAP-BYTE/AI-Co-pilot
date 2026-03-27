@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Intelligence | AI Co-Pilot Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fe;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d8dadf",
+              "tertiary-fixed": "#d6e4f9",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#9dabbf",
+              "on-secondary-fixed-variant": "#264191",
+              "on-surface-variant": "#564334",
+              "on-secondary-fixed": "#00164e",
+              "on-primary-fixed-variant": "#6e3900",
+              "secondary-fixed": "#dce1ff",
+              "primary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff",
+              "on-secondary-container": "#1d3989",
+              "inverse-primary": "#ffb77d",
+              "primary": "#904d00",
+              "on-tertiary-container": "#324050",
+              "surface-bright": "#f7f9fe",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#e6e8ed",
+              "surface-tint": "#904d00",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed-dim": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#bac8dc",
+              "on-surface": "#181c20",
+              "tertiary": "#525f71",
+              "secondary": "#4059aa",
+              "error": "#ba1a1a",
+              "outline": "#897362",
+              "on-primary": "#ffffff",
+              "on-background": "#181c20",
+              "surface-container-highest": "#e0e2e7",
+              "inverse-surface": "#2d3135",
+              "surface": "#f7f9fe",
+              "outline-variant": "#ddc1ae",
+              "on-error": "#ffffff",
+              "surface-variant": "#e0e2e7",
+              "secondary-container": "#8fa7fe",
+              "background": "#f7f9fe",
+              "primary-fixed": "#ffdcc3",
+              "primary-container": "#ff8c00",
+              "on-tertiary-fixed": "#0f1c2c",
+              "on-primary-fixed": "#2f1500",
+              "surface-container-low": "#f1f4f9",
+              "surface-container": "#eceef3",
+              "on-tertiary-fixed-variant": "#3a4859",
+              "inverse-on-surface": "#eff1f6",
+              "on-primary-container": "#623200"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="text-on-surface">
+<!-- Sidebar Trigger Arrow -->
+<div class="fixed left-0 top-1/2 -translate-y-1/2 z-50 p-2 cursor-pointer group">
+<div class="bg-white rounded-r-lg shadow-md py-4 px-1 border-y border-r border-slate-200 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[#1E3A8A] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-12 h-16 fixed top-0 z-30 bg-[#f7f9fe]/80 backdrop-blur-xl">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search directives..." type="text"/>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-slate-500 font-medium hover:text-[#904d00] transition-colors" href="#">Directives</a>
+<a class="text-slate-500 font-medium hover:text-[#904d00] transition-colors" href="#">Reports</a>
+<a class="text-slate-500 font-medium hover:text-[#904d00] transition-colors" href="#">Archived</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-1.5 bg-error-container text-on-error-container rounded-lg text-xs font-bold uppercase tracking-tight hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-sm">warning</span>
+            Emergency Alert
+        </button>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full cursor-pointer">notifications</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full cursor-pointer">cloud_sync</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of a senior government administrator with sharp features and a confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvVyPHyy1S-Vq8UMz0fq35evQDYJNk_0tJZVhEs4dMT51bp-TWTWFYG_rYTAKGAmvHVXcy-_CJF2X3LY4RZ5q_Cl2l2LZThkbjwoChdz_6bXoroQZalbknqYGhdEfOTOlW_1BWrPicwEVwHw3RzsYE6ro9ymhnMGT1CDK2swU8uioz0BbzZqbNAVh4JDuyhLZlUZN4Ty_1Lm6NyfjDjh7YHKHimfZ6s-2pkMhNhG2CxN5rrj6xvJvTs3BDmgSPyMdbAB4DTdfvawk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="px-12 pt-24 pb-12 min-h-screen max-w-[1600px] mx-auto">
+<div class="flex flex-col md:flex-row gap-12">
+<!-- Settings Navigation -->
+<nav class="w-full md:w-[260px] flex-shrink-0 space-y-1">
+<p class="label-sm uppercase tracking-wider mono text-[10px] text-slate-400 px-4 mb-4">Configuration</p>
+<a class="flex items-center gap-3 px-4 py-3 text-[#FF8C00] font-bold border-l-[3px] border-[#FF8C00] bg-primary-container/5 rounded-r-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile &amp; Account</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Constituency Setup</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span>Integrations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">newspaper</span>
+<span>News Preferences</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span>AI Model Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Team Members</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 font-medium hover:bg-surface-container-low transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span>Security &amp; Privacy</span>
+</a>
+</nav>
+<!-- Settings Content -->
+<div class="flex-1 space-y-8">
+<!-- Profile Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                    Profile &amp; Identity
+                </h2>
+<div class="flex items-start gap-12">
+<div class="relative group">
+<div class="h-20 w-20 rounded-full border-4 border-surface-container overflow-hidden">
+<img alt="Avatar upload" class="w-full h-full object-cover" data-alt="professional modern minimalist avatar icon on a soft blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwIPBEW38tjhomt4S5XzJgE1ADi0PE1Nv4FEXioVlxDs3f60CJyByRyqJ2cUvDxASG-hNZmo2q8xV0iurUkuRejfx-Zzo5lVYBYwDexGWi3HI4JMK63_tQdYJEAXqGi1Novz4mU0K9B4ajjkcQdt2pzHNoaX6XY7vCalvjYKWbolPBSnnQHQuT6uZvzgQ_PEX394JwTR_quI1yp5xZgBeNcr4afGRZlLvXXuzqb7qJAfa73FjvqwzUb_8pkPAzLTFNrKc4FjvHM0I"/>
+</div>
+<button class="absolute -bottom-1 -right-1 bg-primary p-1.5 rounded-full text-white shadow-lg border-2 border-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-slate-400 mono">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20" type="text" value="Arjun Malhotra"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-slate-400 mono">Designation</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20" type="text" value="Legislative Administrator, District A1"/>
+</div>
+<div class="md:col-span-2 flex justify-end">
+<button class="px-8 py-3 bg-primary-container text-on-primary-fixed font-bold rounded-xl hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Integrations Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+                    External Integrations
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Gmail Integration -->
+<div class="p-5 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-red-500 text-2xl" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h4 class="font-bold">Gmail</h4>
+<span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Connected</span>
+</div>
+<p class="text-xs text-slate-400 mt-0.5 mono italic">Last sync: 12:40 PM</p>
+</div>
+<button class="px-4 py-2 text-xs font-bold text-slate-500 bg-surface-container-high rounded-lg hover:bg-error-container hover:text-on-error-container transition-all">Disconnect</button>
+</div>
+<!-- Calendar Integration -->
+<div class="p-5 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-blue-500 text-2xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h4 class="font-bold">Google Calendar</h4>
+<span class="text-[10px] bg-slate-200 text-slate-500 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Not Connected</span>
+</div>
+<p class="text-xs text-slate-400 mt-0.5 mono italic">Automatic scheduling disabled</p>
+</div>
+<button class="px-4 py-2 text-xs font-bold text-on-primary-fixed bg-primary-container rounded-lg hover:opacity-90 transition-all">Connect</button>
+</div>
+</div>
+</section>
+<!-- AI Model Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                    AI Engine Selection
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="relative group cursor-pointer">
+<div class="p-6 rounded-2xl bg-primary-container/10 border-2 border-primary-container flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-10 w-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="bg-primary text-white text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-widest">Active</div>
+</div>
+<div>
+<h4 class="font-bold text-lg">Gemini 1.5 Pro</h4>
+<p class="text-xs text-slate-500">Premium reasoning and deep context analysis.</p>
+</div>
+<div class="flex gap-4 pt-2">
+<div class="flex-1 space-y-1">
+<p class="text-[10px] uppercase font-bold text-slate-400 mono">Quality</p>
+<div class="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-[10px] uppercase font-bold text-slate-400 mono">Speed</p>
+<div class="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group cursor-pointer">
+<div class="p-6 rounded-2xl bg-surface-container-low border-2 border-transparent hover:border-surface-container-highest transition-all flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-10 w-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="bg-surface-container-high text-slate-500 text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-widest">Secondary</div>
+</div>
+<div>
+<h4 class="font-bold text-lg text-slate-700">Groq Mixtral</h4>
+<p class="text-xs text-slate-500">Ultra-low latency for rapid interactions.</p>
+</div>
+<div class="flex gap-4 pt-2">
+<div class="flex-1 space-y-1">
+<p class="text-[10px] uppercase font-bold text-slate-400 mono">Quality</p>
+<div class="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[82%]"></div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-[10px] uppercase font-bold text-slate-400 mono">Speed</p>
+<div class="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- News Preferences -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-tertiary rounded-full"></span>
+                    Intelligence Feed Preferences
+                </h2>
+<div class="space-y-8">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mono mb-4">Focus Topics</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-primary-container text-on-primary-fixed rounded-full text-sm font-bold shadow-sm">Infrastructure</span>
+<span class="px-4 py-2 bg-primary-container text-on-primary-fixed rounded-full text-sm font-bold shadow-sm">Water Management</span>
+<span class="px-4 py-2 bg-surface-container-high text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200 cursor-pointer transition-colors">Public Safety</span>
+<span class="px-4 py-2 bg-primary-container text-on-primary-fixed rounded-full text-sm font-bold shadow-sm">Healthcare</span>
+<span class="px-4 py-2 bg-surface-container-high text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200 cursor-pointer transition-colors">Urban Development</span>
+<span class="px-4 py-2 bg-surface-container-high text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200 cursor-pointer transition-colors">Education Reforms</span>
+<span class="px-4 py-2 bg-surface-container-high text-slate-600 rounded-full text-sm font-medium hover:bg-slate-200 cursor-pointer transition-colors">+ Add Topic</span>
+</div>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mono mb-4">Sync Frequency</p>
+<div class="flex gap-4 p-1 bg-surface-container rounded-xl w-fit">
+<button class="px-6 py-2 bg-white text-primary font-bold rounded-lg shadow-sm">Every 15 min</button>
+<button class="px-6 py-2 text-slate-500 font-medium hover:text-slate-700">Hourly</button>
+<button class="px-6 py-2 text-slate-500 font-medium hover:text-slate-700">Daily</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xl font-bold flex items-center gap-2">
+<span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+                        Team Management
+                    </h2>
+<button class="px-6 py-2.5 bg-primary-container text-on-primary-fixed font-bold rounded-xl flex items-center gap-2 hover:opacity-90 shadow-sm transition-all">
+<span class="material-symbols-outlined">person_add</span>
+                        Invite Team Member
+                    </button>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-surface-container">
+<th class="pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 mono">Identity</th>
+<th class="pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 mono">Role</th>
+<th class="pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 mono">Status</th>
+<th class="pb-4 text-right text-xs font-bold uppercase tracking-widest text-slate-400 mono">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/50">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-tertiary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="portrait of a young female analyst with glasses and a friendly look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIKCpSjwEGF0kVQ02OHpF-CgkoLzKd2BdUtaNeFREOQNnSwryStzAuZvKKEhxS685oGL07sNXQ0HvGRAxSpC4QeqPLxWZqPasduFwEFykMR1BefcyufcHKt7LBVPaIGyxb_o-P3i8zd9FXROwxuqLK7S-iD-5HeZX2q-nUhI-Z1x2haDrZinBYbQFh-d_N29dqw96cPq7oEDla5ElU0_T0SiQCtl1c_jcGrZwNxzVh0GH7lsjQQhl27wP4d3atuHQceX3LRJk5LE4"/>
+</div>
+<div>
+<p class="font-bold">Anya Sharma</p>
+<p class="text-xs text-slate-400 mono">anya.s@gov.in</p>
+</div>
+</td>
+<td class="py-4">
+<span class="text-sm font-medium text-slate-600">Lead Policy Researcher</span>
+</td>
+<td class="py-4">
+<div class="flex items-center gap-1.5 text-xs text-green-600 font-bold mono uppercase">
+<span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                        Active Now
+                                    </div>
+</td>
+<td class="py-4 text-right">
+<button class="p-2 text-slate-300 hover:text-error transition-colors">
+<span class="material-symbols-outlined">person_remove</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-tertiary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="friendly portrait of a male government consultant in a business casual shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuX0j3boxaLJi4WyZeClqMrx8-n_438TnCFGBN40LL_LzDImc7qryyZjgdAHVi9S9SrHBT5hEod2z2fahkitCW__v3EEYL6OtqMvJ-bTA9pEP1ToE0BoxSBEaMI5wVQLPZ3P-MlH4JTREAUdNPFvanBeVt7adsc9FznXdKIV_tJhp5rrmJQwyzqrH09b5gT4oBPgeF25p43JA8y2idFoaLrhXsr-IJdcX6F1jM1w-xwLDATHGbzm6PTe3CMEiLXduJwQI_5fojvsY"/>
+</div>
+<div>
+<p class="font-bold">Rohan Verma</p>
+<p class="text-xs text-slate-400 mono">r.verma@gov.in</p>
+</div>
+</td>
+<td class="py-4">
+<span class="text-sm font-medium text-slate-600">Technical Consultant</span>
+</td>
+<td class="py-4">
+<div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium mono uppercase">
+                                        2 hours ago
+                                    </div>
+</td>
+<td class="py-4 text-right">
+<button class="p-2 text-slate-300 hover:text-error transition-colors">
+<span class="material-symbols-outlined">person_remove</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
